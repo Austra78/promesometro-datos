@@ -1,0 +1,1951 @@
+{
+ "version": "2026-12-01",
+ "META": {
+  "eleccion": "2026-11-29",
+  "finLegislatura": "2030-11-29",
+  "constitucionCortes": "2026-12-23",
+  "investidura": null,
+  "ultimaActualizacion": "2026-12-01",
+  "proximaActualizacion": "2027-01-01"
+ },
+ "RESULTADOS": [
+  {
+   "n": "PP",
+   "s": 134,
+   "cls": "pp",
+   "pct": "32,94 %"
+  },
+  {
+   "n": "PSOE",
+   "s": 116,
+   "cls": "ps",
+   "pct": "28,87 %"
+  },
+  {
+   "n": "Vox",
+   "s": 52,
+   "cls": "vox",
+   "pct": "16,10 %"
+  },
+  {
+   "n": "Otros",
+   "s": 48,
+   "cls": "ot",
+   "pct": ""
+  }
+ ],
+ "FUENTES": {
+  "res": {
+   "t": "El Español: resultados del 29-N",
+   "u": "https://www.elespanol.com/elecciones/generales/"
+  },
+  "res2": {
+   "t": "Público: resultados al Congreso",
+   "u": "https://www.publico.es/resultados-elecciones/generales"
+  },
+  "ppprog": {
+   "t": "Programa del PP «La Reconstrucción Nacional» (resumen de Demócrata)",
+   "u": "https://www.democrata.es/elecciones-generales-espana/programa-electoral-pp-29n-propuestas/"
+  },
+  "comp": {
+   "t": "Comparador de programas 29N (Demócrata)",
+   "u": "https://www.democrata.es/elecciones-generales-espana/comparador-programas-electorales-2026/"
+  },
+  "ppclaves": {
+   "t": "Artículo 14: claves del programa de Feijóo",
+   "u": "https://www.articulo14.es/politica/de-la-prioridad-nacional-a-las-pulseras-antimaltrato-las-claves-del-programa-electoral-de-feijoo-20261111.html"
+  },
+  "ppmigra": {
+   "t": "Artículo 14: programa del PP en vivienda e inmigración",
+   "u": "https://www.articulo14.es/politica/programa-electoral-del-pp-para-las-elecciones-del-29n-propuestas-sobre-vivienda-inmigracion-sanidad-y-pensiones-20261116.html"
+  },
+  "ppfiscal": {
+   "t": "Demócrata: impuestos, pensiones y empleo en el programa del PP",
+   "u": "https://www.democrata.es/en/current-events/feijoo-promises-lower-taxes-pensions-linked-to-the-ipc-and-4-500-more-doctors-in-his-program-for-the-29n/"
+  },
+  "ppprio": {
+   "t": "elDiario.es: el PP asume la prioridad nacional",
+   "u": "https://www.eldiario.es/1_d05189"
+  },
+  "mm": {
+   "t": "elDiario.es: Feijóo y el millón de viviendas",
+   "u": "https://www.eldiario.es/1_d09022"
+  },
+  "maldita": {
+   "t": "Maldita.es: rectificación de Politico sobre la cita",
+   "u": "https://maldita.es/control-del-poder/20261118/feijoo-construir-un-millon-viviendas/"
+  },
+  "moncloa": {
+   "t": "Moncloa.com: 250.000 viviendas al año",
+   "u": "https://moncloa.com/2026/10/03/feijoo-elecciones-vox-pulso-pp-3442038"
+  },
+  "dleon": {
+   "t": "Diario de León: entrevista a Feijóo (marzo de 2026)",
+   "u": "https://www.diariodeleon.es/castilla-y-leon/260308/2077896/alberto-nunez-feijoo-hay-que-derribar-muros-y-volver-a-darnos-la-mano-para-caminar-juntos.html"
+  },
+  "efe": {
+   "t": "EFE: plan de vivienda de 15 medidas (enero de 2026)",
+   "u": "https://www.diaridetarragona.com/espana/249413/feijoo-propone-vincular-financiacion-autonomica-impulso-politicas-vivienda.html"
+  },
+  "vicep": {
+   "t": "Demócrata: vicepresidencia de Vivienda",
+   "u": "https://www.democrata.es/actualidad/feijoo-vivienda-vicepresidencia-millon-casas/"
+  },
+  "okupa": {
+   "t": "Demócrata: leyes en 100 días (suelo, ocupación)",
+   "u": "https://www.democrata.es/economia/feijoo-anuncia-ley-antiokupas-y-nueva-ley-del-suelo-en-100-dias-y-fuertes-incentivos-al-alquiler/"
+  },
+  "hormi": {
+   "t": "Demócrata: Feijóo en El Hormiguero",
+   "u": "https://www.democrata.es/elecciones-generales-espana/feijoo-el-hormiguero-huelga-vivienda-pensiones-vox/"
+  },
+  "deb": {
+   "t": "Artículo 14: cara a cara Sánchez–Feijóo (19-nov)",
+   "u": "https://www.articulo14.es/economia/feijoo-afea-los-casos-minguez-y-tolon-y-sanchez-defiende-intervenir-el-mercado-20261119.html"
+  },
+  "d100": {
+   "t": "Demócrata: los 100 primeros días de Feijóo",
+   "u": "https://www.democrata.es/actualidad/feijoo-100-primeros-dias-auditoria-gasto-ayudas-organismos-adif/"
+  },
+  "comprom": {
+   "t": "Demócrata: compromisos de Feijóo si llega a presidente",
+   "u": "https://www.democrata.es/elecciones-generales-espana/compromisos-feijoo-vivienda-seguridad-impuestos-inmigracion/"
+  },
+  "exp25": {
+   "t": "elDiario.es: Feijóo y la expulsión de migrantes (2025)",
+   "u": "https://www.eldiario.es/politica/pp-insiste-discurso-migracion-psoe-acusa-feijoo-convertirse-numero-abascal_1_12634970.amp.html"
+  },
+  "voxprog": {
+   "t": "Programa de Vox «Es sentido común» (resumen de Demócrata)",
+   "u": "https://www.democrata.es/elecciones-generales-espana/programa-electoral-vox-2026-propuestas-pdf/"
+  },
+  "voxara": {
+   "t": "Ara: el programa de Vox y qué ha cambiado desde 2023",
+   "u": "https://en.ara.cat/politics/taking-sanchez-to-prison-more-penalties-for-insulting-spain-and-quotas-of-immigrants-in-the-classrooms-this-is-the-vox-program_1_5909614.html"
+  },
+  "voxecon": {
+   "t": "Rankia: análisis económico del programa de Vox",
+   "u": "https://www.rankia.com/blog/opiniones/7554202-programa-vox-2026-analisis-economico-sentido-comun"
+  },
+  "voxexp": {
+   "t": "Demócrata: Abascal propone expulsiones caso por caso (oct. 2026)",
+   "u": "https://www.democrata.es/en/general-elections-spain/abascal-proposes-expulsions-of-immigrants-case-by-case-and-warns-the-pp-we-are-running-for-the-presidency-not-for-the-vice-presidency/"
+  },
+  "voxjan": {
+   "t": "The Objective: Abascal sobre repatriación y remigración (enero de 2026)",
+   "u": "https://theobjective.com/espana/politica/2026-01-11/vox-guardiola-vicepresidencia-extremadura/"
+  },
+  "voxdeb": {
+   "t": "El Debate: entrevista a Abascal (abril de 2026)",
+   "u": "https://www.eldebate.com/espana/20260426/pp-esta-cometiendo-mismos-errores-2023-dando-hecha-victoria-sanchez-no-esta-acabado_410556.html"
+  },
+  "voxcifra": {
+   "t": "Tunota: Vox niega la cifra de ocho millones (2025)",
+   "u": "https://www.tunota.com/mundo/espana-hara-deportaciones-masivas-propuesta-proceso-de-remigracion-2025-07-08"
+  },
+  "voxrev": {
+   "t": "Diari de Tarragona: Abascal en La Revuelta (9-nov)",
+   "u": "https://www.diaridetarragona.com/espana/275326/abascal-admite-revuelta-debe-intervenir-vivienda.html"
+  },
+  "voxfondos": {
+   "t": "Demócrata: Abascal y los fondos buitre",
+   "u": "https://www.democrata.es/politica/abascal-propone-regular-los-fondos-buitre-para-frenar-la-especulacion-inmobiliaria/"
+  },
+  "voxalm": {
+   "t": "Diari de Tarragona: Abascal en Almería",
+   "u": "https://www.diaridetarragona.com/espana/275745/abascal-teme-dispersion-voto-derecha.html"
+  }
+ },
+ "TEMAS": [
+  "Vivienda",
+  "Inmigración",
+  "Impuestos y empleo",
+  "Pensiones y sanidad",
+  "Instituciones y justicia",
+  "Territorio",
+  "Seguridad",
+  "Estado y administración",
+  "Energía",
+  "Educación"
+ ],
+ "PROMESAS": [
+  {
+   "id": "pp-millon",
+   "p": "PP",
+   "tema": "Vivienda",
+   "star": 1,
+   "t": "Construir un millón de viviendas",
+   "d": "Medida 144 del programa (pág. 53): construir un millón de viviendas más, movilizando suelo público y privado junto con comunidades autónomas y ayuntamientos. En campaña la concretó en 250.000 al año y en cuatro años. En enero de 2026 la había formulado como iniciar la construcción de un millón en la legislatura. Tras una entrevista en Politico, Feijóo matizó que no había prometido un millón de viviendas públicas; el medio corrigió después la cita original.",
+   "o": [
+    "Programa",
+    "Mítines",
+    "Entrevistas",
+    "Debate"
+   ],
+   "f": [
+    "mm",
+    "maldita",
+    "moncloa",
+    "dleon",
+    "efe",
+    "comp"
+   ],
+   "c": "Viviendas iniciadas acumuladas desde la toma de posesión (visados de obra nueva), públicas y privadas. Cumplida al llegar a 1.000.000 antes del fin de la legislatura; hito de 250.000 por año. Las viviendas terminadas se anotan como dato complementario y la parte de promoción pública, por separado.",
+   "pl": "Legislatura (cuatro años)",
+   "ej": "Gobierno, comunidades autónomas y ayuntamientos",
+   "m": {
+    "label": "Viviendas iniciadas desde la investidura (acumulado)",
+    "objetivo": 1000000,
+    "anual": 250000,
+    "serie": {},
+    "fuente": "Fuente: visados de dirección de obra de vivienda nueva, Ministerio de Transportes (mensual).",
+    "base": "En 2025 se concedieron 139.016 visados de vivienda nueva (127.721 en 2024), es decir, unos 11.600 al mes. Para llegar a 250.000 al año habría que casi duplicar ese ritmo. Dato complementario: viviendas iniciadas, boletín trimestral del Observatorio de Vivienda y Suelo. Aviso: la prensa da dos cifras distintas para diciembre de 2025 (13.615 y 11.648), por lo que la línea base usa el total anual."
+   },
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 144 · p. 53"
+  },
+  {
+   "id": "pp-expulsion",
+   "p": "PP",
+   "tema": "Inmigración",
+   "star": 2,
+   "t": "Expulsión como regla para condenados por delitos graves y multirreincidentes",
+   "d": "El programa establece la expulsión como regla para extranjeros condenados por determinados delitos graves o con multirreincidencia. Feijóo ha dicho en 2025 que alcanzaría también a residentes legales. En Barcelona (octubre de 2025) habló de pérdida automática de la residencia en delitos graves.",
+   "f": [
+    "ppprog",
+    "exp25"
+   ],
+   "o": [
+    "Programa",
+    "Declaraciones"
+   ],
+   "c": "Norma en vigor que fija la expulsión como regla (cumplida) y número de expulsiones de condenados ejecutadas cada año frente al año anterior (dato complementario). La lista exacta de delitos se fijará al conocer el texto legal.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y Cortes Generales",
+   "m": {
+    "label": "Expulsiones ejecutadas de condenados (acumulado)",
+    "objetivo": null,
+    "serie": {},
+    "nota": "Ni el PP ni Vox han dado una cifra objetivo. Se registrará el dato de Interior y se comparará con el año anterior.",
+    "base": "Expulsiones ejecutadas en procedimientos de las Fuerzas y Cuerpos de Seguridad: 3.398 en 2025, 3.031 en 2024 y 3.090 en 2023 (Interior, vía Europa Press). La serie no incluye devoluciones y no separa a los condenados penalmente, así que mide la expulsión en general. Por resolver: si Interior puede facilitar el desglose por condena."
+   },
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medidas 44 y 45 · p. 23"
+  },
+  {
+   "id": "vox-repatriar",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "star": 3,
+   "t": "Repatriar a los inmigrantes en situación irregular",
+   "d": "Figura en el programa y Abascal lo ha formulado como repatriación inmediata (enero de 2026). En octubre de 2026 precisó que serían procedimientos individuales y continuos, no expulsiones colectivas, y que podría requerir cambios en la legislación española y europea. No da cifras ni plazos.",
+   "f": [
+    "voxprog",
+    "voxjan",
+    "voxexp",
+    "voxdeb"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas",
+    "Mítines"
+   ],
+   "c": "Reforma legal en vigor y número de repatriaciones y expulsiones de personas en situación irregular ejecutadas cada año, comparado con el año anterior. Sin cifra declarada, no hay una meta numérica que alcanzar.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y Cortes Generales (y normativa europea)",
+   "m": {
+    "label": "Repatriaciones y expulsiones de irregulares (acumulado)",
+    "objetivo": null,
+    "serie": {},
+    "nota": "Sin meta numérica. Se registrará el dato oficial y se comparará con el año anterior.",
+    "base": "Mismo dato de partida que la expulsión de condenados: 3.398 expulsiones ejecutadas en 2025. No se ha encontrado una serie oficial pública y comparable de devoluciones de irregulares, por lo que queda pendiente. Las llegadas irregulares (informe quincenal de Interior) son contexto, no medida de esta promesa, y ese informe no recoge entradas masivas como la de Ceuta de 2021."
+   },
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 12 · p. 13"
+  },
+  {
+   "id": "vox-deportar",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "star": 4,
+   "t": "Deportar a los extranjeros que cometan delitos graves o reiterados",
+   "d": "Abascal ha dicho que incluiría a quienes cometan delitos graves, sean o no residentes legales (enero de 2026).",
+   "f": [
+    "voxprog",
+    "voxjan"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "c": "Norma en vigor que ordena la deportación y número de deportaciones de condenados ejecutadas cada año frente al año anterior.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 14 · p. 13"
+  },
+  {
+   "id": "vox-remigracion",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "star": 5,
+   "t": "Plan de remigración para extranjeros que no contribuyan o dependan de subsidios",
+   "d": "El programa prevé un plan de remigración para extranjeros que no aporten económicamente o dependan de subsidios. Abascal distingue tres fórmulas: remigración, repatriación y deportación, y habla de incentivar el retorno. En 2025 negó que afecte a ocho millones de personas y dijo que Vox no conoce la cifra. No hay detalle del procedimiento ni de los plazos.",
+   "f": [
+    "voxprog",
+    "voxdeb",
+    "voxexp",
+    "voxcifra"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas",
+    "Mítines"
+   ],
+   "c": "Plan aprobado por el Gobierno o por ley y número de personas retornadas dentro de ese plan, según dato oficial. Sin cifra prometida.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y Cortes Generales (y normativa europea)",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 13 · p. 13"
+  },
+  {
+   "id": "vox-prioridad",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "star": 6,
+   "t": "Prioridad nacional en vivienda pública, guarderías, becas y prestaciones",
+   "d": "Preferencia de los españoles en vivienda pública, plazas de guardería, becas de comedor, ayudas al transporte y prestaciones sociales, y reserva del Ingreso Mínimo Vital a ciudadanos españoles. Abascal dijo en abril de 2026 que prioridad no significa exclusividad, mientras el programa reserva el IMV a españoles.",
+   "f": [
+    "voxprog",
+    "voxdeb",
+    "voxara"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "c": "Cada ayuda se evalúa por separado: norma estatal en vigor que establece la preferencia (cumplida para esa ayuda). Cumplida del todo cuando están todas las citadas.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno, Cortes y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medidas 18 y 22 · p. 16"
+  },
+  {
+   "id": "pp-prioridad",
+   "p": "PP",
+   "tema": "Inmigración",
+   "star": 7,
+   "t": "Prioridad nacional en el acceso a determinadas ayudas",
+   "d": "El programa recoge criterios de prioridad en el acceso a determinadas ayudas, medida pactada con Vox y ya aplicada en Extremadura, Aragón, Castilla y León y Andalucía. Según elDiario.es incluye también modificar el Ingreso Mínimo Vital.",
+   "f": [
+    "ppprio",
+    "ppclaves"
+   ],
+   "c": "Norma estatal en vigor que fija los criterios de prioridad y lista de ayudas afectadas. Se evalúa ayuda por ayuda.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "No coincide literalmente. La más cercana es la medida 98 · p. 40, «el vínculo con España dará prioridad», que no puede basarse solo en la nacionalidad"
+  },
+  {
+   "id": "pp-auditoria",
+   "p": "PP",
+   "tema": "Estado y administración",
+   "star": 8,
+   "t": "Auditoría completa del gasto público en los primeros 100 días",
+   "d": "Auditoría del gasto acumulado por el Gobierno anterior, cuyos resultados se incorporarían a los primeros Presupuestos. Las irregularidades constitutivas de delito se denunciarían ante la Justicia. El programa añade auditoría de organismos públicos y empresas estatales.",
+   "f": [
+    "d100",
+    "ppprog"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "c": "Auditoría encargada formalmente y resultados publicados antes del día 100 desde la toma de posesión. Cumplida en parte si se encarga y no se publica a tiempo.",
+   "pl": "100 días",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 1 · pp. 12-13"
+  },
+  {
+   "id": "pp-vicep",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Vicepresidencia del Gobierno dedicada a Vivienda",
+   "f": [
+    "vicep"
+   ],
+   "o": [
+    "Mítines"
+   ],
+   "d": "Anunciada por Feijóo en el mitin de Santiago de Compostela.",
+   "c": "El decreto de estructura del Gobierno crea una vicepresidencia con competencias de vivienda.",
+   "pl": "Formación del Gobierno",
+   "ej": "Presidente del Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Sin localizar en el texto leído del programa. Consta por declaraciones de campaña"
+  },
+  {
+   "id": "pp-tresleyes",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Ley del Suelo, ley contra la ocupación y reforma de la propiedad horizontal en 100 días",
+   "d": "Compromiso de que el Consejo de Ministros apruebe las tres en los primeros 100 días. La ley contra la ocupación permitiría desalojos en 48 horas.",
+   "f": [
+    "okupa",
+    "hormi"
+   ],
+   "o": [
+    "Precampaña",
+    "Entrevistas"
+   ],
+   "c": "El Consejo de Ministros aprueba los tres proyectos antes del día 100. Cumplida en parte si aprueba uno o dos.",
+   "pl": "100 días",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 157 · p. 55 (ocupación). La Ley del Suelo y la propiedad horizontal, por verificar"
+  },
+  {
+   "id": "pp-desalojo",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Recuperar una vivienda ocupada en 48 horas por orden judicial",
+   "f": [
+    "comp"
+   ],
+   "d": "Medida 157 del programa (pág. 55). También endurece las penas para mafias que promuevan la ocupación.",
+   "c": "Norma en vigor que fija el plazo de 48 horas.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 157 · p. 55"
+  },
+  {
+   "id": "pp-derogvivienda",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Derogar la Ley de Vivienda y los decretos de vivienda del Gobierno anterior",
+   "f": [
+    "comp",
+    "hormi"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "d": "Eliminaría las zonas tensionadas y el índice de precios del alquiler. En El Hormiguero Feijóo añadió que derogaría los decretos de vivienda aprobados por el Ejecutivo.",
+   "c": "Derogación publicada en el BOE. Se cuenta por separado la ley y los decretos; cumplida en parte si solo una de las dos.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 145 · p. 53"
+  },
+  {
+   "id": "pp-iva",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "IVA del 4 % en la primera vivienda nueva para menores de 40 años",
+   "f": [
+    "comp"
+   ],
+   "d": "Baja del 10 % al 4 %, con pago fraccionado según la hipoteca. El programa pide también IVA del 4 % en la rehabilitación de la vivienda habitual.",
+   "c": "Tipo del 4 % en vigor para ese supuesto.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 153 · pp. 54-55 (IVA del 10 % al 4 % para menores de 40; el ITP reducido no lleva cifra y se acordaría con las comunidades)"
+  },
+  {
+   "id": "pp-aval",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Aval público de hasta el 20 % del valor para la entrada, menores de 40",
+   "f": [
+    "comp"
+   ],
+   "d": "El programa prevé la posibilidad de ampliarlo hasta los 50 años.",
+   "c": "Línea de avales en vigor con ese porcentaje máximo.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 154 · p. 55 (aval de hasta el 20 % del valor, menores de 40, con posibilidad de ampliar hasta los 50)"
+  },
+  {
+   "id": "pp-licencias",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Licencias de obra resueltas en tres meses, con silencio positivo",
+   "f": [
+    "comp"
+   ],
+   "d": "Aplica a obra nueva y rehabilitación (programa, pág. 54).",
+   "c": "Norma estatal en vigor. La competencia de licencias es municipal, así que se anotará si se exige a ayuntamientos.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes, comunidades y ayuntamientos",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 144 · p. 53 (por verificar)"
+  },
+  {
+   "id": "pp-1pib",
+   "p": "PP",
+   "tema": "Vivienda",
+   "t": "Movilizar cada año el 1 % del PIB para el acceso a la vivienda",
+   "f": [
+    "deb"
+   ],
+   "o": [
+    "Debate"
+   ],
+   "d": "Compromiso expuesto en el cara a cara del 19 de noviembre. Participarían las administraciones y el ICO.",
+   "c": "Inversión anual movilizada en vivienda, con Presupuestos e ICO, igual o superior al 1 % del PIB.",
+   "pl": "Cada año de la legislatura",
+   "ej": "Gobierno y administraciones",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Sin localizar en el texto leído del programa. Consta por el debate"
+  },
+  {
+   "id": "pp-autoridad",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Autoridad Única Migratoria, cupos anuales máximos y visados por puntos",
+   "f": [
+    "ppmigra",
+    "ppprog"
+   ],
+   "d": "Los cupos se ajustarían por sectores al paro, a las vacantes y a la capacidad de los servicios públicos, y quedarían ligados a que los países de origen cooperen en los retornos.",
+   "c": "Autoridad creada por norma y cupos publicados cada año.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 35 y 41 · pp. 21-22"
+  },
+  {
+   "id": "pp-7dias",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Identificar a los irregulares en un máximo de siete días",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Medida de control de fronteras y procedimientos.",
+   "c": "Norma o protocolo en vigor con ese plazo y dato oficial del plazo medio de identificación.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 37 · p. 21"
+  },
+  {
+   "id": "pp-noregul",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Prohibir por ley las regularizaciones masivas",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Recogida también en el programa de Vox.",
+   "c": "Prohibición publicada en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 42 · pp. 22-23"
+  },
+  {
+   "id": "pp-frontera",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Rechazo en frontera de las entradas a nado en Ceuta y Melilla",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Rechazo en la frontera.",
+   "c": "Norma o protocolo en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 36 · p. 21"
+  },
+  {
+   "id": "pp-idioma",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Exigir español y conocimientos de la Constitución para renovar la residencia",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Requisito para renovar el permiso de residencia.",
+   "c": "Requisito en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 43 · p. 23"
+  },
+  {
+   "id": "pp-nacionalidad",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Endurecer la nacionalidad y permitir su pérdida a españoles no originarios condenados por delitos graves",
+   "f": [
+    "ppprog"
+   ],
+   "d": "El programa no concreta en el resumen consultado los nuevos requisitos.",
+   "c": "Reforma del Código Civil en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 140 a 143 · pp. 49-50"
+  },
+  {
+   "id": "pp-burka",
+   "p": "PP",
+   "tema": "Inmigración",
+   "t": "Prohibir el burka y el niqab en espacios públicos",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Prohibición en espacios públicos.",
+   "c": "Ley en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 43 · p. 23 (por verificar: el texto leído no menciona el burka expresamente)"
+  },
+  {
+   "id": "pp-irpf",
+   "p": "PP",
+   "tema": "Impuestos y empleo",
+   "t": "IRPF a cero el primer año para jóvenes de 18 a 35, con rebaja decreciente después",
+   "f": [
+    "ppfiscal"
+   ],
+   "d": "Bonificación del 100 %, 75 %, 50 % y 25 % del primer al cuarto año, desde la primera declaración tras aprobarse la ley.",
+   "c": "Bonificación en vigor con esos porcentajes.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 177 y 179 · p. 60"
+  },
+  {
+   "id": "pp-ivaalim",
+   "p": "PP",
+   "tema": "Impuestos y empleo",
+   "t": "IVA del 0 % en alimentos básicos, incluidos carne, pescado y conservas",
+   "f": [
+    "ppfiscal"
+   ],
+   "d": "Rebaja a tipo cero.",
+   "c": "Tipo del 0 % en vigor para esos alimentos.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 180 · p. 61"
+  },
+  {
+   "id": "pp-aut",
+   "p": "PP",
+   "tema": "Impuestos y empleo",
+   "t": "Autónomos con menos de 85.000 euros de facturación sin repercutir ni declarar IVA",
+   "f": [
+    "ppfiscal"
+   ],
+   "d": "Exención de IVA para pequeños autónomos.",
+   "c": "Norma en vigor con ese umbral.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 171 · p. 59"
+  },
+  {
+   "id": "pp-autcuota",
+   "p": "PP",
+   "tema": "Impuestos y empleo",
+   "t": "Nuevos autónomos sin cotizar el primer año",
+   "f": [
+    "ppfiscal"
+   ],
+   "d": "Tampoco el segundo año si sus ingresos no llegan al salario mínimo.",
+   "c": "Exención en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 170 · p. 59"
+  },
+  {
+   "id": "pp-contrata",
+   "p": "PP",
+   "tema": "Impuestos y empleo",
+   "t": "Bonificar el 100 % de la cotización empresarial un año por el primer trabajador contratado",
+   "f": [
+    "ppfiscal"
+   ],
+   "d": "Y el 50 % por el segundo.",
+   "c": "Bonificación en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 171 · p. 59"
+  },
+  {
+   "id": "pp-revision",
+   "p": "PP",
+   "tema": "Impuestos y empleo",
+   "t": "Revisar más de cien subidas de impuestos de los últimos ocho años",
+   "f": [
+    "comprom"
+   ],
+   "o": [
+    "Declaraciones"
+   ],
+   "d": "Feijóo habló antes de 97 subidas; en su vídeo de compromisos eleva la cifra a más de cien.",
+   "c": "Informe de revisión publicado y número de subidas revertidas.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 178 · p. 60 (coincidencia aproximada, no literal)"
+  },
+  {
+   "id": "pp-pension",
+   "p": "PP",
+   "tema": "Pensiones y sanidad",
+   "t": "Actualizar las pensiones con el IPC y proteger las de los jóvenes",
+   "f": [
+    "comprom",
+    "hormi"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "d": "elDiario.es recuerda que la revalorización con el IPC ya está recogida en una ley que el PP votó en contra. Lo de las pensiones futuras de los jóvenes está sin concretar.",
+   "c": "Revalorización anual igual o superior al IPC. La reforma para los jóvenes se evaluará cuando exista texto.",
+   "pl": "Cada año",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Sin localizar en el texto leído del programa"
+  },
+  {
+   "id": "pp-medicos",
+   "p": "PP",
+   "tema": "Pensiones y sanidad",
+   "t": "4.500 médicos más",
+   "f": [
+    "ppfiscal"
+   ],
+   "d": "Cifra confirmada en el programa oficial: al menos 4.500 médicos más en Atención Primaria. Falta el plazo y la forma de cómputo.",
+   "c": "Por concretar al confirmar el texto del programa.",
+   "pl": "Por confirmar",
+   "ej": "Gobierno y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 220 · p. 69"
+  },
+  {
+   "id": "pp-amnistia",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Derogar la Ley de Amnistía y aprobar una nueva Ley del Indulto",
+   "f": [
+    "ppprog"
+   ],
+   "d": "La nueva ley impediría indultar a condenados por corrupción, terrorismo o delitos contra la integridad territorial.",
+   "c": "Derogación y nueva ley publicadas en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 60 · p. 29"
+  },
+  {
+   "id": "pp-memoria",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Derogar la Ley de Memoria Democrática",
+   "f": [
+    "ppprog"
+   ],
+   "d": "También figura en el programa de Vox.",
+   "c": "Derogación publicada en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 129 · p. 47"
+  },
+  {
+   "id": "pp-sedicion",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Recuperar los delitos de sedición y de convocatoria de referéndum ilegal",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Vox propone también recuperar la sedición.",
+   "c": "Reforma del Código Penal en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 17 · p. 16"
+  },
+  {
+   "id": "pp-cgpj",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Cambiar el sistema de elección de los vocales del CGPJ",
+   "f": [
+    "ppprog"
+   ],
+   "d": "El resumen consultado no detalla el nuevo sistema.",
+   "c": "Reforma de la Ley Orgánica del Poder Judicial en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 72 · p. 32"
+  },
+  {
+   "id": "pp-rtve",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Reformar RTVE y la Agencia EFE en los primeros 100 días",
+   "f": [
+    "ppprog"
+   ],
+   "d": "El programa añade una auditoría del CIS desde 2018 y un mandato legal para la presidencia del INE.",
+   "c": "Proyecto de ley aprobado por el Consejo de Ministros antes del día 100.",
+   "pl": "100 días",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 76 · p. 33"
+  },
+  {
+   "id": "pp-prorroga",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Convocar elecciones si un Gobierno acumula dos prórrogas presupuestarias seguidas",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Obligación legal de convocar elecciones.",
+   "c": "Norma en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 65 · p. 30"
+  },
+  {
+   "id": "pp-trans",
+   "p": "PP",
+   "tema": "Instituciones y justicia",
+   "t": "Revisar la Ley Trans",
+   "f": [
+    "ppprog"
+   ],
+   "d": "El resumen consultado no concreta el alcance.",
+   "c": "Reforma publicada en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 115 · p. 44"
+  },
+  {
+   "id": "pp-educ",
+   "p": "PP",
+   "tema": "Educación",
+   "t": "Sustituir la legislación educativa vigente",
+   "f": [
+    "ppprog"
+   ],
+   "d": "El resumen consultado no concreta el texto sustituto.",
+   "c": "Nueva ley educativa en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Sin localizar en el texto leído del programa"
+  },
+  {
+   "id": "pp-presencia",
+   "p": "PP",
+   "tema": "Territorio",
+   "t": "Plan Nacional de Presencia del Estado, con foco en Cataluña, País Vasco y Navarra",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Refuerzo de la presencia del Estado en esos territorios.",
+   "c": "Plan aprobado y publicado, con dotación presupuestaria.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 15 · p. 16"
+  },
+  {
+   "id": "pp-ministerios",
+   "p": "PP",
+   "tema": "Estado y administración",
+   "t": "Menos ministerios y altos cargos, y fecha de caducidad para cada organismo nuevo",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Reducción de estructura.",
+   "c": "Decreto de estructura con menos ministerios y altos cargos que el Gobierno anterior; norma de caducidad en vigor.",
+   "pl": "Formación del Gobierno",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 3 · p. 13"
+  },
+  {
+   "id": "pp-3x1",
+   "p": "PP",
+   "tema": "Estado y administración",
+   "t": "Eliminar tres normas por cada disposición nueva",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Regla de simplificación normativa.",
+   "c": "Regla en vigor y balance anual de normas eliminadas frente a nuevas.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 7 · p. 14"
+  },
+  {
+   "id": "pp-cargas",
+   "p": "PP",
+   "tema": "Estado y administración",
+   "t": "Reducir las cargas administrativas un 25 % antes de 2029 (35 % para pymes)",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Meta numérica con fecha.",
+   "c": "Medición oficial de cargas que muestre la reducción antes de 2029.",
+   "pl": "Antes de 2029",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 7 · p. 14"
+  },
+  {
+   "id": "pp-nuclear",
+   "p": "PP",
+   "tema": "Energía",
+   "t": "Paralizar el calendario de cierre de las centrales nucleares",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Entre las medidas de los primeros 100 días.",
+   "c": "Acuerdo o norma que suspende el calendario de cierre antes del día 100.",
+   "pl": "100 días",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 228 · p. 71"
+  },
+  {
+   "id": "pp-perm",
+   "p": "PP",
+   "tema": "Seguridad",
+   "t": "Ampliar la prisión permanente revisable a reincidentes sexuales y a quien oculte el cadáver",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Ampliación de los supuestos.",
+   "c": "Reforma del Código Penal en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Sin localizar en el texto leído del programa"
+  },
+  {
+   "id": "pp-vandal",
+   "p": "PP",
+   "tema": "Seguridad",
+   "t": "Multa mínima de 3.000 euros por vandalismo",
+   "f": [
+    "ppprog"
+   ],
+   "d": "Sanción mínima.",
+   "c": "Norma en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Sin localizar en el texto leído del programa"
+  },
+  {
+   "id": "pp-policia",
+   "p": "PP",
+   "tema": "Seguridad",
+   "t": "Reconocer a policías y guardias civiles como profesión de riesgo",
+   "f": [
+    "ppprog",
+    "comprom"
+   ],
+   "d": "Más recursos y reconocimiento para las fuerzas de seguridad.",
+   "c": "Norma en vigor que reconoce la profesión de riesgo.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Sin localizar en el texto leído del programa"
+  },
+  {
+   "id": "pp-infra",
+   "p": "PP",
+   "tema": "Estado y administración",
+   "t": "Revisar toda la infraestructura, sobre todo la red ferroviaria",
+   "f": [
+    "comprom"
+   ],
+   "o": [
+    "Declaraciones"
+   ],
+   "d": "Compromiso tras el accidente de Urda.",
+   "c": "Informe de revisión publicado y plan de actuación.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Sin localizar en el texto leído del programa"
+  },
+  {
+   "id": "vox-menores",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "t": "Devolver a los menores extranjeros no acompañados a sus familias o a instituciones de su país",
+   "f": [
+    "voxprog"
+   ],
+   "d": "Según su interés superior.",
+   "c": "Norma en vigor y número de devoluciones ejecutadas.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 15 · pp. 13-14"
+  },
+  {
+   "id": "vox-noregul",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "t": "Prohibir las regularizaciones masivas y suprimir el arraigo como vía de regularización",
+   "f": [
+    "voxprog"
+   ],
+   "d": "Quien entre de forma irregular no podría regularizarse después por esa vía.",
+   "c": "Prohibición y supresión del arraigo publicadas en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 9 y 11 · p. 13"
+  },
+  {
+   "id": "vox-ayudas",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "t": "Excluir a los irregulares de ayudas sociales y de la sanidad, salvo urgencias graves, y vetarles el alquiler",
+   "f": [
+    "voxara",
+    "voxprog"
+   ],
+   "d": "Tres medidas en una. Se anotan por separado en el historial.",
+   "c": "Normas en vigor para cada una de las tres exclusiones.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 19 y 20 · p. 16"
+  },
+  {
+   "id": "vox-aulas",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "t": "Limitar por aula el número de alumnos de otras culturas o con poco castellano y crear aulas de nivelación",
+   "f": [
+    "voxara"
+   ],
+   "d": "El programa no concreta el tope.",
+   "c": "Norma educativa en vigor con ese tope.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 70 · p. 36"
+  },
+  {
+   "id": "vox-coop",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "t": "Suspender la cooperación al desarrollo con países que no colaboren y retirar subvenciones a organizaciones que faciliten la inmigración irregular",
+   "f": [
+    "voxprog"
+   ],
+   "d": "Dos medidas relacionadas.",
+   "c": "Acuerdo del Gobierno o norma que lo ejecute.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 17 · p. 14"
+  },
+  {
+   "id": "vox-nacion",
+   "p": "Vox",
+   "tema": "Inmigración",
+   "t": "Endurecer los requisitos de la nacionalidad española",
+   "f": [
+    "voxprog",
+    "voxara"
+   ],
+   "d": "Sin detalle de los nuevos requisitos en el resumen consultado.",
+   "c": "Reforma del Código Civil en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 10 y 11 · p. 13"
+  },
+  {
+   "id": "vox-remesas",
+   "p": "Vox",
+   "tema": "Impuestos y empleo",
+   "t": "Impuesto sobre las remesas enviadas al extranjero",
+   "f": [
+    "voxara"
+   ],
+   "d": "Sin tipo concreto en el resumen consultado.",
+   "c": "Impuesto creado por ley.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 21 · p. 16"
+  },
+  {
+   "id": "vox-iva0",
+   "p": "Vox",
+   "tema": "Vivienda",
+   "t": "IVA del 0 % en la primera vivienda nueva y bonificación total del ITP en la usada",
+   "f": [
+    "comp"
+   ],
+   "d": "El IVA cero se aplicaría a familias españolas.",
+   "c": "Tipos en vigor en la ley del IVA y en las normas del ITP.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 34 · p. 20"
+  },
+  {
+   "id": "vox-derogviv",
+   "p": "Vox",
+   "tema": "Vivienda",
+   "t": "Derogar la Ley de Vivienda e incentivar el alquiler de larga duración",
+   "f": [
+    "comp"
+   ],
+   "d": "Incentivos fiscales al alquiler de larga duración.",
+   "c": "Derogación publicada en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 30 · pp. 19-20"
+  },
+  {
+   "id": "vox-suelo",
+   "p": "Vox",
+   "tema": "Vivienda",
+   "t": "Reformar la Ley del Suelo y ampliar la vivienda protegida",
+   "f": [
+    "comp",
+    "voxrev"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "d": "Cesiones de suelo, subvenciones, avales y créditos blandos. El resumen consultado no recoge una cifra de viviendas.",
+   "c": "Reforma de la Ley del Suelo en vigor y viviendas protegidas iniciadas cada año frente al año anterior.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medidas 28 y 29 · p. 19"
+  },
+  {
+   "id": "vox-desalojo",
+   "p": "Vox",
+   "tema": "Vivienda",
+   "t": "Desalojar las viviendas ocupadas en menos de 24 horas y castigar la «inquiocupación» como estafa",
+   "f": [
+    "comp"
+   ],
+   "d": "Con asistencia jurídica gratuita.",
+   "c": "Reformas penal y procesal en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 31 · p. 20 (desalojo en menos de 24 horas)"
+  },
+  {
+   "id": "vox-fondos",
+   "p": "Vox",
+   "tema": "Vivienda",
+   "t": "Gravar más a compradores no comunitarios y fondos especulativos, y regular los fondos «buitre»",
+   "f": [
+    "comp",
+    "voxfondos"
+   ],
+   "o": [
+    "Programa",
+    "Entrevistas"
+   ],
+   "d": "En La Revuelta (9 de noviembre) Abascal admitió que hay que regularlos y reconoció que definir un fondo buitre es complejo; no concretó el umbral.",
+   "c": "Norma fiscal en vigor y regulación aprobada.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "r": "Medida 35 · p. 21"
+  },
+  {
+   "id": "vox-turist",
+   "p": "Vox",
+   "tema": "Vivienda",
+   "t": "Regular los pisos turísticos y reforzar su inspección",
+   "f": [
+    "comp"
+   ],
+   "d": "Medida de vivienda.",
+   "c": "Regulación en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 30 · p. 20"
+  },
+  {
+   "id": "vox-irpf",
+   "p": "Vox",
+   "tema": "Impuestos y empleo",
+   "t": "Rebajar el IRPF según el número de hijos",
+   "f": [
+    "voxecon",
+    "voxprog"
+   ],
+   "d": "El programa de 2026 no fija tipos ni tramos. En 2023 sí lo hacía.",
+   "c": "Reforma del IRPF en vigor con rebaja por hijo.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 2 · p. 7"
+  },
+  {
+   "id": "vox-iva",
+   "p": "Vox",
+   "tema": "Impuestos y empleo",
+   "t": "Rebajar el IVA, empezando por productos esenciales, y el Impuesto de Sociedades",
+   "f": [
+    "voxecon"
+   ],
+   "d": "Sin cifras en el programa.",
+   "c": "Rebaja en vigor para IVA y para Sociedades, evaluadas por separado.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 2 · p. 7"
+  },
+  {
+   "id": "vox-auton",
+   "p": "Vox",
+   "tema": "Impuestos y empleo",
+   "t": "Cuota cero para autónomos que ingresen menos que el salario mínimo",
+   "f": [
+    "voxecon"
+   ],
+   "d": "Medida económica del programa.",
+   "c": "Exención en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 2 · p. 7"
+  },
+  {
+   "id": "vox-3x1",
+   "p": "Vox",
+   "tema": "Estado y administración",
+   "t": "Eliminar tres normas por cada ley nueva y desregular la economía",
+   "f": [
+    "voxprog"
+   ],
+   "d": "El programa propone eliminar buena parte de la regulación económica y medioambiental, sin detalle.",
+   "c": "Regla en vigor y balance anual de normas eliminadas.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 40 · p. 24"
+  },
+  {
+   "id": "vox-audit",
+   "p": "Vox",
+   "tema": "Estado y administración",
+   "t": "Auditoría de las administraciones y recorte del gasto",
+   "f": [
+    "voxprog"
+   ],
+   "d": "Para compensar la bajada de impuestos. El texto consultado se corta antes de concretar el recorte.",
+   "c": "Auditoría encargada y publicada.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 43 y 107 · pp. 25 y 50"
+  },
+  {
+   "id": "vox-nuclear",
+   "p": "Vox",
+   "tema": "Energía",
+   "t": "Mantener las centrales nucleares",
+   "f": [
+    "voxprog"
+   ],
+   "d": "Rechaza el calendario de cierre.",
+   "c": "Calendario de cierre suspendido o derogado.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 8 · p. 10"
+  },
+  {
+   "id": "vox-sedicion",
+   "p": "Vox",
+   "tema": "Instituciones y justicia",
+   "t": "Recuperar el delito de sedición",
+   "f": [
+    "voxprog",
+    "voxara"
+   ],
+   "d": "El PP propone también recuperarlo.",
+   "c": "Reforma del Código Penal en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 103 · pp. 48-49"
+  },
+  {
+   "id": "vox-ilegal",
+   "p": "Vox",
+   "tema": "Territorio",
+   "t": "Ilegalizar partidos y organizaciones que atenten contra la soberanía y la unidad de España, y endurecer las penas por ofensas a España",
+   "f": [
+    "voxara",
+    "voxprog"
+   ],
+   "d": "Dos medidas relacionadas.",
+   "c": "Reformas legales en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 103 · p. 49 (por verificar: se solapa con la medida de sedición)"
+  },
+  {
+   "id": "vox-sanchez",
+   "p": "Vox",
+   "tema": "Instituciones y justicia",
+   "t": "Acciones judiciales contra Sánchez y su Gobierno por traición y delitos contra la seguridad del Estado",
+   "f": [
+    "voxara"
+   ],
+   "d": "La traición lleva de 15 a 20 años de prisión en el Código Penal. Depende de la Fiscalía y de los tribunales.",
+   "c": "Querella presentada y admitida a trámite. No depende del Gobierno.",
+   "pl": "Sin plazo declarado",
+   "ej": "Poder judicial",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 1 · p. 5"
+  },
+  {
+   "id": "vox-marruecos",
+   "p": "Vox",
+   "tema": "Territorio",
+   "t": "Sanciones y suspensión de acuerdos con Marruecos hasta que respete las fronteras, y militarizar la frontera",
+   "f": [
+    "voxara"
+   ],
+   "d": "Se centra en Ceuta.",
+   "c": "Decisión del Gobierno que suspende acuerdos o impulsa sanciones.",
+   "pl": "Sin plazo declarado",
+   "ej": "Gobierno y Unión Europea",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 1 · p. 5"
+  },
+  {
+   "id": "vox-derog",
+   "p": "Vox",
+   "tema": "Instituciones y justicia",
+   "t": "Derogar la Ley de Memoria Democrática, las leyes de género y la LOMLOE",
+   "f": [
+    "voxprog",
+    "voxara"
+   ],
+   "d": "Tres bloques de derogación. Cada ley se anota por separado.",
+   "c": "Derogación de cada ley publicada en el BOE.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medidas 47 y 69 · pp. 26 y 35"
+  },
+  {
+   "id": "vox-perm",
+   "p": "Vox",
+   "tema": "Seguridad",
+   "t": "Ampliar la prisión permanente revisable",
+   "f": [
+    "voxprog"
+   ],
+   "d": "Sin detalle de los supuestos en el resumen consultado.",
+   "c": "Reforma del Código Penal en vigor.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes Generales",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 81 · p. 39"
+  },
+  {
+   "id": "vox-esp",
+   "p": "Vox",
+   "tema": "Educación",
+   "t": "Garantizar la educación en español",
+   "f": [
+    "voxara"
+   ],
+   "d": "Se ha suavizado respecto al programa de 2023.",
+   "c": "Norma en vigor que garantice la educación en castellano.",
+   "pl": "Sin plazo declarado",
+   "ej": "Cortes y comunidades autónomas",
+   "h": {
+    "2026-12": [
+     "pendiente",
+     "Promesa registrada. Todavía no hay Gobierno ni acción verificable."
+    ]
+   },
+   "o": [
+    "Programa"
+   ],
+   "r": "Medida 66 · p. 35"
+  }
+ ]
+}
