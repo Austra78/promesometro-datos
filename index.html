@@ -1,6 +1,983 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Promesómetro · datos</title></head>
-<body style="font:16px/1.6 -apple-system,Arial,sans-serif;max-width:680px;margin:40px auto;padding:0 16px">
-<h1>Promesómetro · datos</h1>
-<p>Archivo público con el seguimiento de las promesas de PP y Vox tras el 29N: <a href="data.json">data.json</a>.</p>
-<p><a href="privacidad.html">Política de privacidad</a> · <a href="https://promesometro29n.es">promesometro29n.es</a></p>
-</body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f3f5f9">
+<title>Promesómetro · Contador de promesas 29N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: libro de cuentas cívico. Papel gris azulado, tinta oscura, un acento índigo.
+   Los colores de estado son semánticos; los partidos no llevan color para no tomar partido.
+   Layout: franja de reloj, contadores, medidas estrella en tarjetas, lista filtrable. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --ink:#15192b; --muted:#5a6177; --line:#d9dce6; --accent:#2f3fa8;
+  --s-pend:#6b7287; --s-pend-bg:#e9ebf1;
+  --s-march:#1f5fb0; --s-march-bg:#dfeaf8;
+  --s-ok:#1b7a48; --s-ok-bg:#dcf1e5;
+  --s-part:#8a5a00; --s-part-bg:#fbeccb;
+  --s-bad:#b3261e; --s-bad-bg:#fadcd9;
+  --f-disp:'IBM Plex Sans Condensed','Arial Narrow',sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10131f; --surface:#181c2c; --ink:#e8eaf3; --muted:#9aa1b8; --line:#2b3150; --accent:#8e9bff;
+    --s-pend:#9aa1b8; --s-pend-bg:#262b42;
+    --s-march:#7fb2f2; --s-march-bg:#1b2d47;
+    --s-ok:#6fd49b; --s-ok-bg:#16352a;
+    --s-part:#f0c15c; --s-part-bg:#3b2f12;
+    --s-bad:#ff8f86; --s-bad-bg:#401e1c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10131f; --surface:#181c2c; --ink:#e8eaf3; --muted:#9aa1b8; --line:#2b3150; --accent:#8e9bff;
+  --s-pend:#9aa1b8; --s-pend-bg:#262b42;
+  --s-march:#7fb2f2; --s-march-bg:#1b2d47;
+  --s-ok:#6fd49b; --s-ok-bg:#16352a;
+  --s-part:#f0c15c; --s-part-bg:#3b2f12;
+  --s-bad:#ff8f86; --s-bad-bg:#401e1c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f-body)}
+.wrap{max-width:1040px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.sharebar button{font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid #c9d0de;background:#fff;color:#1d2433;cursor:pointer}
+.sharebar button:active{background:#e9edf5}
+.upd{font-size:12px;color:#5b6477;margin:6px 0 0}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,46px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:600;margin-bottom:4px}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch;margin-top:8px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+section{margin-top:40px}
+.sec-sub{color:var(--muted);margin-bottom:16px;max-width:70ch}
+
+/* reloj */
+.clock{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.box .v{font-family:var(--f-mono);font-weight:600;font-size:26px;margin-top:2px}
+.box .s{font-size:13px;color:var(--muted);margin-top:2px}
+.track{height:8px;border-radius:99px;background:var(--s-pend-bg);overflow:hidden;margin-top:8px}
+.track>i{display:block;height:100%;background:var(--accent)}
+
+/* selector de mes */
+.monthbar{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:grid;gap:6px}
+.monthbar label{font-weight:600}
+.monthbar .row{display:flex;align-items:center;gap:12px}
+.monthbar input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.monthbar output{font-family:var(--f-mono);font-weight:600;min-width:9ch;text-align:right}
+.monthbar .hint{font-size:13px;color:var(--muted)}
+
+/* contadores */
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.ct{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.ct h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ct .big{font-family:var(--f-mono);font-size:34px;font-weight:600;line-height:1.1;margin:6px 0 2px}
+.ct .big small{font-size:15px;color:var(--muted);font-weight:500}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--s-pend-bg);margin:10px 0}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend b{font-family:var(--f-mono);color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.c-pendiente{--c:var(--s-pend);--cb:var(--s-pend-bg)}
+.c-en_marcha{--c:var(--s-march);--cb:var(--s-march-bg)}
+.c-cumplida{--c:var(--s-ok);--cb:var(--s-ok-bg)}
+.c-parcial{--c:var(--s-part);--cb:var(--s-part-bg)}
+.c-incumplida{--c:var(--s-bad);--cb:var(--s-bad-bg)}
+.stack i,.dot{background:var(--c)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--cb);color:var(--c);white-space:nowrap}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;border:1px solid var(--ink);color:var(--ink)}
+.tag.vox{border-style:dashed}
+.theme{font-size:12px;color:var(--muted)}
+
+/* resultados */
+.results{display:grid;gap:10px}
+.rbar{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.rbar i{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:12px;font-weight:600;color:#fff}
+.rbar .pp{background:#38406b}.rbar .vox{background:#38406b;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px)}
+.rbar .ps{background:#8a90a8}.rbar .ot{background:#c3c7d6;color:#15192b}
+.rleg{font-size:13px;color:var(--muted)}
+
+/* estrella */
+.stars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;border-left:5px solid var(--c)}
+.card.wide{grid-column:1/-1}
+.card .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card .rank{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
+.card h3{font-size:20px}
+.card .txt{color:var(--muted);font-size:15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.metric{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:6px;font-size:14px}
+.metric .mv{font-family:var(--f-mono);font-weight:600;font-size:22px}
+.metric .note{color:var(--muted);font-size:13px}
+.ticks{position:relative;height:8px;border-radius:99px;background:var(--s-pend-bg);overflow:visible}
+.ticks>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--accent)}
+.ticks>u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);text-decoration:none}
+
+/* filtros y lista */
+.filters{display:grid;gap:10px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lab{font-size:13px;color:var(--muted);margin-right:4px;min-width:62px}
+.chip{font:inherit;font-size:13px;font-weight:500;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input,.search select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0}
+.search input{flex:1 1 220px}
+.count{font-size:13px;color:var(--muted)}
+.list{display:grid;gap:8px}
+details.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;border-left:5px solid var(--c)}
+details.item>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary .t{font-weight:600}
+details.item>summary .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
+details.item[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:12px 14px 14px;display:grid;gap:10px;font-size:15px}
+.body .kv{font-size:14px}
+.hist{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.hist li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline}
+.hist .m{font-family:var(--f-mono);color:var(--muted);font-size:13px}
+.src{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.empty{padding:24px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+
+/* metodo */
+.method{display:grid;gap:12px;max-width:74ch}
+.method ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.method .pill{margin-right:6px}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+
+/* visuales v4 */
+.sem{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;text-align:center}
+.sem .tl3{display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:12px;background:#23262f;border:2px solid #3a3e4b}
+.sem .tl3 i{width:22px;height:22px;border-radius:50%;background:#3b3f4c}
+.sem .tl3 i.rojo.on{background:#ff5148;box-shadow:0 0 10px #ff5148}
+.sem .tl3 i.ambar.on{background:#ffb938;box-shadow:0 0 10px #ffb938}
+.sem .tl3 i.azul.on{background:#5aa9ff;box-shadow:0 0 10px #5aa9ff}
+.sem .tl3 i.verde.on{background:#3fd27b;box-shadow:0 0 10px #3fd27b}
+.sem .lab{font:600 12px/1.2 var(--f-body);color:var(--c)}
+details.how>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+details.how>summary::-webkit-details-marker{display:none}
+details.how>summary::after{content:"Ver";margin-left:auto;font:600 13px var(--f-body);color:var(--accent)}
+details.how[open]>summary::after{content:"Ocultar"}
+details.how>summary h2{margin:0;font-size:20px}
+details.how>.method{margin-top:14px}
+.semleg{display:flex;flex-wrap:wrap;gap:18px 22px}
+.semleg .sem{width:96px}
+.semleg .sem .tl3{flex-direction:row;padding:6px}
+.tl{margin-top:16px}
+.tl .bar{display:flex;gap:2px;height:22px;position:relative}
+.tl .bar i{flex:1;border-radius:2px;background:var(--line)}
+.tl .bar i.past{background:var(--accent);opacity:.55}
+.tl .bar i.now{background:var(--accent);outline:2px solid var(--ink);outline-offset:1px}
+.tl .yrs{position:relative;height:20px;font:500 12px var(--f-mono);color:var(--muted);margin-top:6px}
+.tl .yrs span{position:absolute;top:0;border-left:1px solid var(--line);padding-left:4px;white-space:nowrap}
+.tl .d100{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink)}
+.tl .cap{font-size:13px;color:var(--muted);margin-top:8px}
+.ringwrap{display:flex;gap:14px;align-items:center;margin:6px 0 4px}
+.ring{flex:0 0 auto;display:block}
+.ring .bg{stroke:var(--line)}
+.ring .pace{stroke:var(--muted);opacity:.5}
+.ring .fg{stroke:var(--c)}
+.ring text{fill:var(--ink);font:600 15px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+.ring text.g{fill:var(--c);font-size:24px}
+.hmwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);max-height:640px}
+table.hm{border-collapse:separate;border-spacing:1px;font-size:12px}
+table.hm th,table.hm td{padding:0}
+table.hm thead th{position:sticky;top:0;background:var(--surface);z-index:2;font:500 10px var(--f-mono);color:var(--muted);height:30px}
+table.hm thead th button{all:unset;cursor:pointer;display:block;width:100%;height:100%;line-height:30px;text-align:center}
+table.hm thead th button:focus-visible{outline:3px solid var(--accent)}
+table.hm th.rl{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;font:400 12px var(--f-body);padding:2px 8px;min-width:230px;max-width:230px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+table.hm thead th.rl{z-index:3}
+table.hm td{width:18px;min-width:18px;height:18px;text-align:center;font:600 10px var(--f-mono);border-radius:2px;background:var(--cb);color:var(--c)}
+table.hm td.fut{opacity:.3}
+table.hm td.sel{outline:2px solid var(--ink);outline-offset:-2px}
+table.hm tr.grp th{background:var(--bg);font:600 12px var(--f-disp);color:var(--muted);padding:6px 8px;position:sticky;left:0}
+@media (max-width:480px){
+  .box .v{font-size:22px}
+  details.item>summary{grid-template-columns:1fr}
+  .chips .lab{min-width:100%}
+}
+@media (prefers-reduced-motion:no-preference){.track>i,.ticks>i,.stack i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="theme">XVI Legislatura · Elecciones generales del 29 de noviembre de 2026</p>
+  <h1>Promesómetro</h1>
+  <p class="theme" style="font-size:18px;margin-top:4px">Contador de promesas 29N · PP y Vox</p>
+  <p class="lede">Lo que Alberto Núñez Feijóo (PP) y Santiago Abascal (Vox) prometieron en sus programas, debates y entrevistas, con el estado de cada promesa revisado cada mes hasta el final de la legislatura.</p>
+</header>
+
+<aside class="box" id="ctx" style="margin-top:16px">
+  <div class="k">Contexto parlamentario</div>
+  <p style="margin-top:6px">PP (134 escaños) y Vox (52) suman 186 de los 350 del Congreso, diez por encima de la mayoría absoluta, que son 176.</p>
+  <p class="s" style="margin-top:8px;color:var(--muted);font-size:14px">Es una suma de escaños, no un pacto. A fecha de hoy no hay Gobierno ni acuerdo entre los dos partidos, y cada promesa depende de quién tiene la competencia: el Gobierno, las Cortes, el Senado, las comunidades o la Unión Europea. El Promesómetro aplica el mismo criterio a todas y no compara con gobiernos anteriores.</p>
+</aside>
+<div class="clock" id="clock"></div>
+<div class="tl" id="tl"></div>
+
+<div class="monthbar">
+  <label for="mes">Ver el estado a fecha de</label>
+  <div class="row"><input type="range" id="mes" min="0" max="47" step="1" value="0" aria-describedby="mesHint"><output id="mesOut" for="mes"></output></div>
+  <p class="hint" id="mesHint">Mueve el control para ver cómo estaba cada promesa en cualquier mes de la legislatura.</p>
+</div>
+
+<section aria-labelledby="h-how">
+  <details class="how" id="how">
+    <summary><h2 id="h-how">Cómo funciona esta web</h2></summary>
+  <div class="method">
+    <p>Esta página recoge lo que Alberto Núñez Feijóo (PP) y Santiago Abascal (Vox) prometieron en sus programas para el 29N, en debates y en entrevistas, y comprueba mes a mes si lo cumplen durante los cuatro años de legislatura.</p>
+    <div class="semleg" id="semLeg1" aria-label="Los cinco estados y su semáforo"></div>
+    <div>
+      <h3>Cómo leerla</h3>
+      <ul>
+        <li><strong>Marcador:</strong> cuenta cuántas promesas hay en cada estado, en total y por partido. No hay puntuación global ni ranking entre partidos.</li>
+        <li><strong>Medidas estrella:</strong> las más repetidas en campaña. Cada una lleva un semáforo con su estado, como los de abajo: rojo, azul, ámbar y verde, de peor a mejor, con todas las luces apagadas cuando aún no se ha hecho nada. Las que tienen una cifra que alcanzar, como el millón de viviendas, llevan además una barra que se va llenando, con una marca del ritmo necesario para llegar a tiempo.</li>
+        <li><strong>Todas las promesas:</strong> se pueden filtrar por partido, estado y tema, y buscar por texto. Al pulsar una, se ve qué dijo el partido, en qué medida y página del programa aparece, cómo se medirá, quién tiene que ejecutarla y las fuentes.</li>
+        <li><strong>Mapa de la legislatura:</strong> una fila por promesa y una columna por mes, para ver cómo evoluciona todo a lo largo de los cuatro años.</li>
+        <li><strong>Control de fecha:</strong> arriba, permite ver el estado de cualquier mes de la legislatura.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Cuándo una promesa cuenta como cumplida</h3>
+      <ul>
+        <li>Cada promesa tiene su criterio escrito desde el principio. No se cambia después, aunque el candidato matice lo que dijo. Las matizaciones se anotan aparte.</li>
+        <li>Solo una fuente oficial cambia el estado: el BOE, el Consejo de Ministros, las Cortes o una estadística oficial. Una noticia no basta.</li>
+        <li>Los contadores empiezan a sumar desde la toma de posesión del Gobierno. Lo anterior es solo contexto y no cuenta.</li>
+        <li>Las promesas de Vox se miden por si se cumple su contenido, lo ejecute quien lo ejecute. Cada ficha indica quién tiene la competencia.</li>
+      </ul>
+    </div>
+    <p>Se revisa una vez al mes, el día 1. Más abajo se explica el procedimiento, el origen de los programas y las fuentes.</p>
+  </div>
+  </details>
+</section>
+
+<section aria-labelledby="h-ct">
+  <h2 id="h-ct">Marcador</h2>
+  <p class="sec-sub">Número de promesas en cada estado. Cuentan todas las promesas registradas, las estrella incluidas.</p>
+  <div class="counters" id="counters"></div>
+  <div class="sharebar"><button type="button" id="shareBtn">Compartir resumen como imagen</button></div>
+  <p class="upd" id="updInfo" aria-live="polite"></p>
+  <div class="semleg" id="semLeg2" style="margin-top:14px" aria-label="Los cinco estados y su semáforo"></div>
+</section>
+
+<section aria-labelledby="h-star">
+  <h2 id="h-star">Medidas estrella</h2>
+  <p class="sec-sub">Las promesas más repetidas en campaña y presentes en los programas. Se ordenan por peso político, no por partido.</p>
+  <div class="stars" id="stars"></div>
+</section>
+
+<section aria-labelledby="h-list">
+  <h2 id="h-list">Todas las promesas</h2>
+  <p class="sec-sub">Pulsa una promesa para ver su texto, cómo se medirá, las fuentes y el historial mensual.</p>
+  <div class="filters">
+    <div class="chips" id="fParty" role="group" aria-label="Filtrar por partido"><span class="lab">Partido</span></div>
+    <div class="chips" id="fState" role="group" aria-label="Filtrar por estado"><span class="lab">Estado</span></div>
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar en las promesas" aria-label="Buscar en las promesas">
+      <select id="fTheme" aria-label="Filtrar por tema"></select>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<section aria-labelledby="h-hm">
+  <h2 id="h-hm">Mapa de la legislatura</h2>
+  <p class="sec-sub">Cada fila es una promesa y cada columna un mes. Se rellena mes a mes durante cuatro años. Pulsa un mes para ver el estado a esa fecha. Los meses futuros aparecen atenuados.</p>
+  <div class="hmwrap" id="hm" tabindex="0" role="region" aria-label="Mapa de promesas por mes, con desplazamiento"></div>
+  <div class="legend" id="hmLeg" style="margin-top:10px"></div>
+</section>
+
+<section aria-labelledby="h-res">
+  <h2 id="h-res">Punto de partida: resultado del 29N</h2>
+  <p class="sec-sub">Escaños en el Congreso según el recuento publicado por la prensa. El Gobierno aún no se ha formado.</p>
+  <div class="box results" id="results"></div>
+</section>
+
+<section aria-labelledby="h-met">
+  <h2 id="h-met">Cómo se mide</h2>
+  <div class="method">
+    <div>
+      <h3>Estados</h3>
+      <ul>
+        <li><span class="pill c-pendiente">○ Pendiente</span>Sin acción verificable todavía.</li>
+        <li><span class="pill c-en_marcha">→ En marcha</span>Hay un proyecto, decreto, encargo o trámite iniciado y documentado.</li>
+        <li><span class="pill c-parcial">◐ Cumplida en parte</span>Aprobada con menos alcance del prometido, o cumplido un hito pero no la meta.</li>
+        <li><span class="pill c-cumplida">✓ Cumplida</span>La norma está en vigor (BOE) o se alcanzó el hito medible que fija cada promesa.</li>
+        <li><span class="pill c-incumplida">✕ Incumplida</span>Renuncia expresa, voto en contra, plazo vencido sin acción o acción contraria a lo prometido.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Reglas</h3>
+      <ul>
+        <li>Cada promesa lleva su criterio de cumplimiento escrito antes de empezar, para no moverlo después. Las matizaciones posteriores del propio candidato se anotan, pero no cambian el criterio.</li>
+        <li>Los plazos de 100 días empiezan a contar el día de la toma de posesión del Gobierno, no el de las elecciones.</li>
+        <li>Las promesas de Vox se miden por si se cumple el contenido de su programa, lo ejecute quien lo ejecute. Cada ficha indica quién tiene la competencia. Si Vox entra en el Gobierno o firma un pacto, se anotará aquí.</li>
+        <li>Cuando una promesa no trae cifra (por ejemplo, cuántas personas serían expulsadas), el contador no inventa una meta. Se registra el dato oficial y se compara con la línea base del año anterior.</li>
+        <li>El estado se revisa el primer día de cada mes con el BOE, el Consejo de Ministros, el Congreso y las estadísticas oficiales. Cada cambio se guarda con su nota y su fuente.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Límites de este primer volcado</h3>
+      <ul>
+        <li>Las referencias («En el programa») se han sacado de los PDF oficiales. Las páginas se han deducido de los marcadores del texto extraído y pueden variar en una, así que conviene verificarlas en el documento.</li>
+        <li>Algunas promesas figuran como «por verificar» o «sin localizar en el texto leído del programa». Constan por declaraciones en campaña o por prensa y se revisarán con el documento completo.</li>
+        <li>No se han revisado todavía las intervenciones completas de los debates. Se recogen las que la prensa citó con claridad.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-proc">
+  <h2 id="h-proc">Procedimiento de actualización</h2>
+  <p style="max-width:62ch">La página se revisa una vez al mes, el día 1, con el mismo método para las promesas de los dos partidos. Entre revisiones solo se actualiza por hitos formales.</p>
+  <div class="grid2" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div>
+      <h3>Cada mes</h3>
+      <ol>
+        <li>Se revisan el BOE, las referencias del Consejo de Ministros y el Boletín Oficial de las Cortes Generales del mes anterior.</li>
+        <li>Se actualizan los contadores con la última cifra oficial publicada, indicando a qué mes corresponde. Si el organismo todavía no ha publicado el dato, se mantiene el anterior y se anota.</li>
+        <li>Cada cambio de estado se guarda con su nota y su fuente. Si no hay cambios, también se anota «sin cambios».</li>
+        <li>Las matizaciones que haga un candidato se registran sin modificar el criterio escrito de la ficha.</li>
+        <li>La fecha de «última actualización» y la de la próxima revisión se muestran en la cabecera.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Fuera de ciclo</h3>
+      <ul>
+        <li>Investidura y toma de posesión del Gobierno, que fija el día cero de los plazos de 100 días.</li>
+        <li>Aprobación o publicación de una ley, decreto o derogación.</li>
+        <li>Entrada de Vox en el Gobierno o firma de un pacto.</li>
+      </ul>
+      <h3>Qué cuenta como prueba</h3>
+      <ul>
+        <li><strong>Para cambiar un estado:</strong> una fuente oficial (BOE, Consejo de Ministros, Cortes o estadística oficial). Una noticia no basta.</li>
+        <li><strong>La prensa</strong> sirve para detectar que algo ha ocurrido y para recoger declaraciones. Después se comprueba en la fuente oficial.</li>
+        <li><strong>Los verificadores independientes</strong> se usan como contraste, nunca como única fuente.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="max-width:62ch;font-size:14px">Las correcciones de errores se anotan con fecha y no se borran del historial.</p>
+</section>
+
+<section aria-labelledby="h-prog">
+  <h2 id="h-prog">Programas oficiales</h2>
+  <p style="max-width:62ch">Documentos de referencia de cada partido. La página enlaza a una copia publicada y no reproduce el texto. Cada ficha indica la medida y la página cuando están contrastadas.</p>
+  <ul style="padding:0;list-style:none;display:grid;gap:6px;font-size:14px">
+    <li><strong>PP · «La Reconstrucción Nacional»</strong>, 249 medidas · <a href="https://www.elindependiente.com/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf" rel="noopener" target="_blank">PDF</a></li>
+    <li><strong>Vox · «Es sentido común»</strong>, 115 medidas · <a href="https://www.elindependiente.com/wp-content/uploads/2026/11/programa-elecct-vox.pdf" rel="noopener" target="_blank">PDF</a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-src">
+  <h2 id="h-src">Fuentes</h2>
+  <ul id="sources" class="src" style="padding:0;list-style:none;display:grid;gap:6px;font-size:14px"></ul>
+</section>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   DATOS. Para actualizar cada mes:
+   1) cambia META.ultimaActualizacion;
+   2) en cada promesa con novedades añade una entrada a su historial h:
+        h: { ..., "2027-01": ["en_marcha", "Nota breve", "idFuente"] }
+      Estados: pendiente | en_marcha | parcial | cumplida | incumplida
+   3) en las promesas con medidor (m.serie) añade el dato acumulado del mes:
+        m: { serie: { "2027-01": 21500 } }
+   4) cuando haya Gobierno, rellena META.investidura con "AAAA-MM-DD".
+   ============================================================ */
+const META = {
+  eleccion: "2026-11-29",
+  finLegislatura: "2030-11-29",
+  constitucionCortes: "2026-12-23",
+  investidura: null,
+  ultimaActualizacion: "2026-12-01",
+  proximaActualizacion: "2027-01-01"
+};
+
+const RESULTADOS = [
+  {n:"PP", s:134, cls:"pp", pct:"32,94 %"},
+  {n:"PSOE", s:116, cls:"ps", pct:"28,87 %"},
+  {n:"Vox", s:52, cls:"vox", pct:"16,10 %"},
+  {n:"Otros", s:48, cls:"ot", pct:""}
+];
+
+const FUENTES = {
+  res:{t:"El Español: resultados del 29-N",u:"https://www.elespanol.com/elecciones/generales/"},
+  res2:{t:"Público: resultados al Congreso",u:"https://www.publico.es/resultados-elecciones/generales"},
+  ppprog:{t:"Programa del PP «La Reconstrucción Nacional» (resumen de Demócrata)",u:"https://www.democrata.es/elecciones-generales-espana/programa-electoral-pp-29n-propuestas/"},
+  comp:{t:"Comparador de programas 29N (Demócrata)",u:"https://www.democrata.es/elecciones-generales-espana/comparador-programas-electorales-2026/"},
+  ppclaves:{t:"Artículo 14: claves del programa de Feijóo",u:"https://www.articulo14.es/politica/de-la-prioridad-nacional-a-las-pulseras-antimaltrato-las-claves-del-programa-electoral-de-feijoo-20261111.html"},
+  ppmigra:{t:"Artículo 14: programa del PP en vivienda e inmigración",u:"https://www.articulo14.es/politica/programa-electoral-del-pp-para-las-elecciones-del-29n-propuestas-sobre-vivienda-inmigracion-sanidad-y-pensiones-20261116.html"},
+  ppfiscal:{t:"Demócrata: impuestos, pensiones y empleo en el programa del PP",u:"https://www.democrata.es/en/current-events/feijoo-promises-lower-taxes-pensions-linked-to-the-ipc-and-4-500-more-doctors-in-his-program-for-the-29n/"},
+  ppprio:{t:"elDiario.es: el PP asume la prioridad nacional",u:"https://www.eldiario.es/1_d05189"},
+  mm:{t:"elDiario.es: Feijóo y el millón de viviendas",u:"https://www.eldiario.es/1_d09022"},
+  maldita:{t:"Maldita.es: rectificación de Politico sobre la cita",u:"https://maldita.es/control-del-poder/20261118/feijoo-construir-un-millon-viviendas/"},
+  moncloa:{t:"Moncloa.com: 250.000 viviendas al año",u:"https://moncloa.com/2026/10/03/feijoo-elecciones-vox-pulso-pp-3442038"},
+  dleon:{t:"Diario de León: entrevista a Feijóo (marzo de 2026)",u:"https://www.diariodeleon.es/castilla-y-leon/260308/2077896/alberto-nunez-feijoo-hay-que-derribar-muros-y-volver-a-darnos-la-mano-para-caminar-juntos.html"},
+  efe:{t:"EFE: plan de vivienda de 15 medidas (enero de 2026)",u:"https://www.diaridetarragona.com/espana/249413/feijoo-propone-vincular-financiacion-autonomica-impulso-politicas-vivienda.html"},
+  vicep:{t:"Demócrata: vicepresidencia de Vivienda",u:"https://www.democrata.es/actualidad/feijoo-vivienda-vicepresidencia-millon-casas/"},
+  okupa:{t:"Demócrata: leyes en 100 días (suelo, ocupación)",u:"https://www.democrata.es/economia/feijoo-anuncia-ley-antiokupas-y-nueva-ley-del-suelo-en-100-dias-y-fuertes-incentivos-al-alquiler/"},
+  hormi:{t:"Demócrata: Feijóo en El Hormiguero",u:"https://www.democrata.es/elecciones-generales-espana/feijoo-el-hormiguero-huelga-vivienda-pensiones-vox/"},
+  deb:{t:"Artículo 14: cara a cara Sánchez–Feijóo (19-nov)",u:"https://www.articulo14.es/economia/feijoo-afea-los-casos-minguez-y-tolon-y-sanchez-defiende-intervenir-el-mercado-20261119.html"},
+  d100:{t:"Demócrata: los 100 primeros días de Feijóo",u:"https://www.democrata.es/actualidad/feijoo-100-primeros-dias-auditoria-gasto-ayudas-organismos-adif/"},
+  comprom:{t:"Demócrata: compromisos de Feijóo si llega a presidente",u:"https://www.democrata.es/elecciones-generales-espana/compromisos-feijoo-vivienda-seguridad-impuestos-inmigracion/"},
+  exp25:{t:"elDiario.es: Feijóo y la expulsión de migrantes (2025)",u:"https://www.eldiario.es/politica/pp-insiste-discurso-migracion-psoe-acusa-feijoo-convertirse-numero-abascal_1_12634970.amp.html"},
+  voxprog:{t:"Programa de Vox «Es sentido común» (resumen de Demócrata)",u:"https://www.democrata.es/elecciones-generales-espana/programa-electoral-vox-2026-propuestas-pdf/"},
+  voxara:{t:"Ara: el programa de Vox y qué ha cambiado desde 2023",u:"https://en.ara.cat/politics/taking-sanchez-to-prison-more-penalties-for-insulting-spain-and-quotas-of-immigrants-in-the-classrooms-this-is-the-vox-program_1_5909614.html"},
+  voxecon:{t:"Rankia: análisis económico del programa de Vox",u:"https://www.rankia.com/blog/opiniones/7554202-programa-vox-2026-analisis-economico-sentido-comun"},
+  voxexp:{t:"Demócrata: Abascal propone expulsiones caso por caso (oct. 2026)",u:"https://www.democrata.es/en/general-elections-spain/abascal-proposes-expulsions-of-immigrants-case-by-case-and-warns-the-pp-we-are-running-for-the-presidency-not-for-the-vice-presidency/"},
+  voxjan:{t:"The Objective: Abascal sobre repatriación y remigración (enero de 2026)",u:"https://theobjective.com/espana/politica/2026-01-11/vox-guardiola-vicepresidencia-extremadura/"},
+  voxdeb:{t:"El Debate: entrevista a Abascal (abril de 2026)",u:"https://www.eldebate.com/espana/20260426/pp-esta-cometiendo-mismos-errores-2023-dando-hecha-victoria-sanchez-no-esta-acabado_410556.html"},
+  voxcifra:{t:"Tunota: Vox niega la cifra de ocho millones (2025)",u:"https://www.tunota.com/mundo/espana-hara-deportaciones-masivas-propuesta-proceso-de-remigracion-2025-07-08"},
+  voxrev:{t:"Diari de Tarragona: Abascal en La Revuelta (9-nov)",u:"https://www.diaridetarragona.com/espana/275326/abascal-admite-revuelta-debe-intervenir-vivienda.html"},
+  voxfondos:{t:"Demócrata: Abascal y los fondos buitre",u:"https://www.democrata.es/politica/abascal-propone-regular-los-fondos-buitre-para-frenar-la-especulacion-inmobiliaria/"},
+  voxalm:{t:"Diari de Tarragona: Abascal en Almería",u:"https://www.diaridetarragona.com/espana/275745/abascal-teme-dispersion-voto-derecha.html"}
+};
+
+const TEMAS = ["Vivienda","Inmigración","Impuestos y empleo","Pensiones y sanidad","Instituciones y justicia","Territorio","Seguridad","Estado y administración","Energía","Educación"];
+
+const BASE = "Promesa registrada. Todavía no hay Gobierno ni acción verificable.";
+function P(o){
+  o.h = Object.assign({"2026-12":["pendiente",BASE]}, o.h||{});
+  o.o = o.o || ["Programa"];
+  return o;
+}
+const GOB = "Gobierno";
+const COR = "Cortes Generales";
+
+const PROMESAS = [
+/* ---------- PP ---------- */
+P({id:"pp-millon",p:"PP",tema:"Vivienda",star:1,t:"Construir un millón de viviendas",
+ d:"Medida 144 del programa (pág. 53): construir un millón de viviendas más, movilizando suelo público y privado junto con comunidades autónomas y ayuntamientos. En campaña la concretó en 250.000 al año y en cuatro años. En enero de 2026 la había formulado como iniciar la construcción de un millón en la legislatura. Tras una entrevista en Politico, Feijóo matizó que no había prometido un millón de viviendas públicas; el medio corrigió después la cita original.",
+ o:["Programa","Mítines","Entrevistas","Debate"],f:["mm","maldita","moncloa","dleon","efe","comp"],
+ c:"Viviendas iniciadas acumuladas desde la toma de posesión (visados de obra nueva), públicas y privadas. Cumplida al llegar a 1.000.000 antes del fin de la legislatura; hito de 250.000 por año. Las viviendas terminadas se anotan como dato complementario y la parte de promoción pública, por separado.",
+ pl:"Legislatura (cuatro años)",ej:"Gobierno, comunidades autónomas y ayuntamientos",
+ m:{label:"Viviendas iniciadas desde la investidura (acumulado)",objetivo:1000000,anual:250000,serie:{},fuente:"Fuente: visados de dirección de obra de vivienda nueva, Ministerio de Transportes (mensual).",base:"En 2025 se concedieron 139.016 visados de vivienda nueva (127.721 en 2024), es decir, unos 11.600 al mes. Para llegar a 250.000 al año habría que casi duplicar ese ritmo. Dato complementario: viviendas iniciadas, boletín trimestral del Observatorio de Vivienda y Suelo. Aviso: la prensa da dos cifras distintas para diciembre de 2025 (13.615 y 11.648), por lo que la línea base usa el total anual."}}),
+P({id:"pp-expulsion",p:"PP",tema:"Inmigración",star:2,t:"Expulsión como regla para condenados por delitos graves y multirreincidentes",
+ d:"El programa establece la expulsión como regla para extranjeros condenados por determinados delitos graves o con multirreincidencia. Feijóo ha dicho en 2025 que alcanzaría también a residentes legales. En Barcelona (octubre de 2025) habló de pérdida automática de la residencia en delitos graves.",
+ f:["ppprog","exp25"],o:["Programa","Declaraciones"],
+ c:"Norma en vigor que fija la expulsión como regla (cumplida) y número de expulsiones de condenados ejecutadas cada año frente al año anterior (dato complementario). La lista exacta de delitos se fijará al conocer el texto legal.",
+ pl:"Sin plazo declarado",ej:"Gobierno y Cortes Generales",
+ m:{label:"Expulsiones ejecutadas de condenados (acumulado)",objetivo:null,serie:{},nota:"Ni el PP ni Vox han dado una cifra objetivo. Se registrará el dato de Interior y se comparará con el año anterior.",base:"Expulsiones ejecutadas en procedimientos de las Fuerzas y Cuerpos de Seguridad: 3.398 en 2025, 3.031 en 2024 y 3.090 en 2023 (Interior, vía Europa Press). La serie no incluye devoluciones y no separa a los condenados penalmente, así que mide la expulsión en general. Por resolver: si Interior puede facilitar el desglose por condena."}}),
+P({id:"vox-repatriar",p:"Vox",tema:"Inmigración",star:3,t:"Repatriar a los inmigrantes en situación irregular",
+ d:"Figura en el programa y Abascal lo ha formulado como repatriación inmediata (enero de 2026). En octubre de 2026 precisó que serían procedimientos individuales y continuos, no expulsiones colectivas, y que podría requerir cambios en la legislación española y europea. No da cifras ni plazos.",
+ f:["voxprog","voxjan","voxexp","voxdeb"],o:["Programa","Entrevistas","Mítines"],
+ c:"Reforma legal en vigor y número de repatriaciones y expulsiones de personas en situación irregular ejecutadas cada año, comparado con el año anterior. Sin cifra declarada, no hay una meta numérica que alcanzar.",
+ pl:"Sin plazo declarado",ej:"Gobierno y Cortes Generales (y normativa europea)",
+ m:{label:"Repatriaciones y expulsiones de irregulares (acumulado)",objetivo:null,serie:{},nota:"Sin meta numérica. Se registrará el dato oficial y se comparará con el año anterior.",base:"Mismo dato de partida que la expulsión de condenados: 3.398 expulsiones ejecutadas en 2025. No se ha encontrado una serie oficial pública y comparable de devoluciones de irregulares, por lo que queda pendiente. Las llegadas irregulares (informe quincenal de Interior) son contexto, no medida de esta promesa, y ese informe no recoge entradas masivas como la de Ceuta de 2021."}}),
+P({id:"vox-deportar",p:"Vox",tema:"Inmigración",star:4,t:"Deportar a los extranjeros que cometan delitos graves o reiterados",
+ d:"Abascal ha dicho que incluiría a quienes cometan delitos graves, sean o no residentes legales (enero de 2026).",
+ f:["voxprog","voxjan"],o:["Programa","Entrevistas"],
+ c:"Norma en vigor que ordena la deportación y número de deportaciones de condenados ejecutadas cada año frente al año anterior.",
+ pl:"Sin plazo declarado",ej:"Gobierno y Cortes Generales"}),
+P({id:"vox-remigracion",p:"Vox",tema:"Inmigración",star:5,t:"Plan de remigración para extranjeros que no contribuyan o dependan de subsidios",
+ d:"El programa prevé un plan de remigración para extranjeros que no aporten económicamente o dependan de subsidios. Abascal distingue tres fórmulas: remigración, repatriación y deportación, y habla de incentivar el retorno. En 2025 negó que afecte a ocho millones de personas y dijo que Vox no conoce la cifra. No hay detalle del procedimiento ni de los plazos.",
+ f:["voxprog","voxdeb","voxexp","voxcifra"],o:["Programa","Entrevistas","Mítines"],
+ c:"Plan aprobado por el Gobierno o por ley y número de personas retornadas dentro de ese plan, según dato oficial. Sin cifra prometida.",
+ pl:"Sin plazo declarado",ej:"Gobierno y Cortes Generales (y normativa europea)"}),
+P({id:"vox-prioridad",p:"Vox",tema:"Inmigración",star:6,t:"Prioridad nacional en vivienda pública, guarderías, becas y prestaciones",
+ d:"Preferencia de los españoles en vivienda pública, plazas de guardería, becas de comedor, ayudas al transporte y prestaciones sociales, y reserva del Ingreso Mínimo Vital a ciudadanos españoles. Abascal dijo en abril de 2026 que prioridad no significa exclusividad, mientras el programa reserva el IMV a españoles.",
+ f:["voxprog","voxdeb","voxara"],o:["Programa","Entrevistas"],
+ c:"Cada ayuda se evalúa por separado: norma estatal en vigor que establece la preferencia (cumplida para esa ayuda). Cumplida del todo cuando están todas las citadas.",
+ pl:"Sin plazo declarado",ej:"Gobierno, Cortes y comunidades autónomas"}),
+P({id:"pp-prioridad",p:"PP",tema:"Inmigración",star:7,t:"Prioridad nacional en el acceso a determinadas ayudas",
+ d:"El programa recoge criterios de prioridad en el acceso a determinadas ayudas, medida pactada con Vox y ya aplicada en Extremadura, Aragón, Castilla y León y Andalucía. Según elDiario.es incluye también modificar el Ingreso Mínimo Vital.",
+ f:["ppprio","ppclaves"],
+ c:"Norma estatal en vigor que fija los criterios de prioridad y lista de ayudas afectadas. Se evalúa ayuda por ayuda.",
+ pl:"Sin plazo declarado",ej:"Gobierno y Cortes Generales"}),
+P({id:"pp-auditoria",p:"PP",tema:"Estado y administración",star:8,t:"Auditoría completa del gasto público en los primeros 100 días",
+ d:"Auditoría del gasto acumulado por el Gobierno anterior, cuyos resultados se incorporarían a los primeros Presupuestos. Las irregularidades constitutivas de delito se denunciarían ante la Justicia. El programa añade auditoría de organismos públicos y empresas estatales.",
+ f:["d100","ppprog"],o:["Programa","Entrevistas"],
+ c:"Auditoría encargada formalmente y resultados publicados antes del día 100 desde la toma de posesión. Cumplida en parte si se encarga y no se publica a tiempo.",
+ pl:"100 días",ej:"Gobierno"}),
+
+P({id:"pp-vicep",p:"PP",tema:"Vivienda",t:"Vicepresidencia del Gobierno dedicada a Vivienda",f:["vicep"],o:["Mítines"],
+ d:"Anunciada por Feijóo en el mitin de Santiago de Compostela.",c:"El decreto de estructura del Gobierno crea una vicepresidencia con competencias de vivienda.",pl:"Formación del Gobierno",ej:"Presidente del Gobierno"}),
+P({id:"pp-tresleyes",p:"PP",tema:"Vivienda",t:"Ley del Suelo, ley contra la ocupación y reforma de la propiedad horizontal en 100 días",
+ d:"Compromiso de que el Consejo de Ministros apruebe las tres en los primeros 100 días. La ley contra la ocupación permitiría desalojos en 48 horas.",
+ f:["okupa","hormi"],o:["Precampaña","Entrevistas"],c:"El Consejo de Ministros aprueba los tres proyectos antes del día 100. Cumplida en parte si aprueba uno o dos.",pl:"100 días",ej:"Gobierno"}),
+P({id:"pp-desalojo",p:"PP",tema:"Vivienda",t:"Recuperar una vivienda ocupada en 48 horas por orden judicial",f:["comp"],
+ d:"Medida 157 del programa (pág. 55). También endurece las penas para mafias que promuevan la ocupación.",c:"Norma en vigor que fija el plazo de 48 horas.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-derogvivienda",p:"PP",tema:"Vivienda",t:"Derogar la Ley de Vivienda y los decretos de vivienda del Gobierno anterior",f:["comp","hormi"],o:["Programa","Entrevistas"],
+ d:"Eliminaría las zonas tensionadas y el índice de precios del alquiler. En El Hormiguero Feijóo añadió que derogaría los decretos de vivienda aprobados por el Ejecutivo.",
+ c:"Derogación publicada en el BOE. Se cuenta por separado la ley y los decretos; cumplida en parte si solo una de las dos.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-iva",p:"PP",tema:"Vivienda",t:"IVA del 4 % en la primera vivienda nueva para menores de 40 años",f:["comp"],
+ d:"Baja del 10 % al 4 %, con pago fraccionado según la hipoteca. El programa pide también IVA del 4 % en la rehabilitación de la vivienda habitual.",c:"Tipo del 4 % en vigor para ese supuesto.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-aval",p:"PP",tema:"Vivienda",t:"Aval público de hasta el 20 % del valor para la entrada, menores de 40",f:["comp"],
+ d:"El programa prevé la posibilidad de ampliarlo hasta los 50 años.",c:"Línea de avales en vigor con ese porcentaje máximo.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-licencias",p:"PP",tema:"Vivienda",t:"Licencias de obra resueltas en tres meses, con silencio positivo",f:["comp"],
+ d:"Aplica a obra nueva y rehabilitación (programa, pág. 54).",c:"Norma estatal en vigor. La competencia de licencias es municipal, así que se anotará si se exige a ayuntamientos.",pl:"Sin plazo declarado",ej:"Cortes, comunidades y ayuntamientos"}),
+P({id:"pp-1pib",p:"PP",tema:"Vivienda",t:"Movilizar cada año el 1 % del PIB para el acceso a la vivienda",f:["deb"],o:["Debate"],
+ d:"Compromiso expuesto en el cara a cara del 19 de noviembre. Participarían las administraciones y el ICO.",c:"Inversión anual movilizada en vivienda, con Presupuestos e ICO, igual o superior al 1 % del PIB.",pl:"Cada año de la legislatura",ej:"Gobierno y administraciones"}),
+
+P({id:"pp-autoridad",p:"PP",tema:"Inmigración",t:"Autoridad Única Migratoria, cupos anuales máximos y visados por puntos",f:["ppmigra","ppprog"],
+ d:"Los cupos se ajustarían por sectores al paro, a las vacantes y a la capacidad de los servicios públicos, y quedarían ligados a que los países de origen cooperen en los retornos.",c:"Autoridad creada por norma y cupos publicados cada año.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-7dias",p:"PP",tema:"Inmigración",t:"Identificar a los irregulares en un máximo de siete días",f:["ppprog"],d:"Medida de control de fronteras y procedimientos.",c:"Norma o protocolo en vigor con ese plazo y dato oficial del plazo medio de identificación.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-noregul",p:"PP",tema:"Inmigración",t:"Prohibir por ley las regularizaciones masivas",f:["ppprog"],d:"Recogida también en el programa de Vox.",c:"Prohibición publicada en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-frontera",p:"PP",tema:"Inmigración",t:"Rechazo en frontera de las entradas a nado en Ceuta y Melilla",f:["ppprog"],d:"Rechazo en la frontera.",c:"Norma o protocolo en vigor.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-idioma",p:"PP",tema:"Inmigración",t:"Exigir español y conocimientos de la Constitución para renovar la residencia",f:["ppprog"],d:"Requisito para renovar el permiso de residencia.",c:"Requisito en vigor.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-nacionalidad",p:"PP",tema:"Inmigración",t:"Endurecer la nacionalidad y permitir su pérdida a españoles no originarios condenados por delitos graves",f:["ppprog"],d:"El programa no concreta en el resumen consultado los nuevos requisitos.",c:"Reforma del Código Civil en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-burka",p:"PP",tema:"Inmigración",t:"Prohibir el burka y el niqab en espacios públicos",f:["ppprog"],d:"Prohibición en espacios públicos.",c:"Ley en vigor.",pl:"Sin plazo declarado",ej:COR}),
+
+P({id:"pp-irpf",p:"PP",tema:"Impuestos y empleo",t:"IRPF a cero el primer año para jóvenes de 18 a 35, con rebaja decreciente después",f:["ppfiscal"],
+ d:"Bonificación del 100 %, 75 %, 50 % y 25 % del primer al cuarto año, desde la primera declaración tras aprobarse la ley.",c:"Bonificación en vigor con esos porcentajes.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-ivaalim",p:"PP",tema:"Impuestos y empleo",t:"IVA del 0 % en alimentos básicos, incluidos carne, pescado y conservas",f:["ppfiscal"],d:"Rebaja a tipo cero.",c:"Tipo del 0 % en vigor para esos alimentos.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-aut",p:"PP",tema:"Impuestos y empleo",t:"Autónomos con menos de 85.000 euros de facturación sin repercutir ni declarar IVA",f:["ppfiscal"],d:"Exención de IVA para pequeños autónomos.",c:"Norma en vigor con ese umbral.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-autcuota",p:"PP",tema:"Impuestos y empleo",t:"Nuevos autónomos sin cotizar el primer año",f:["ppfiscal"],d:"Tampoco el segundo año si sus ingresos no llegan al salario mínimo.",c:"Exención en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-contrata",p:"PP",tema:"Impuestos y empleo",t:"Bonificar el 100 % de la cotización empresarial un año por el primer trabajador contratado",f:["ppfiscal"],d:"Y el 50 % por el segundo.",c:"Bonificación en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-revision",p:"PP",tema:"Impuestos y empleo",t:"Revisar más de cien subidas de impuestos de los últimos ocho años",f:["comprom"],o:["Declaraciones"],d:"Feijóo habló antes de 97 subidas; en su vídeo de compromisos eleva la cifra a más de cien.",c:"Informe de revisión publicado y número de subidas revertidas.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-pension",p:"PP",tema:"Pensiones y sanidad",t:"Actualizar las pensiones con el IPC y proteger las de los jóvenes",f:["comprom","hormi"],o:["Programa","Entrevistas"],
+ d:"elDiario.es recuerda que la revalorización con el IPC ya está recogida en una ley que el PP votó en contra. Lo de las pensiones futuras de los jóvenes está sin concretar.",c:"Revalorización anual igual o superior al IPC. La reforma para los jóvenes se evaluará cuando exista texto.",pl:"Cada año",ej:GOB}),
+P({id:"pp-medicos",p:"PP",tema:"Pensiones y sanidad",t:"4.500 médicos más",f:["ppfiscal"],d:"Cifra confirmada en el programa oficial: al menos 4.500 médicos más en Atención Primaria. Falta el plazo y la forma de cómputo.",c:"Por concretar al confirmar el texto del programa.",pl:"Por confirmar",ej:"Gobierno y comunidades autónomas"}),
+
+P({id:"pp-amnistia",p:"PP",tema:"Instituciones y justicia",t:"Derogar la Ley de Amnistía y aprobar una nueva Ley del Indulto",f:["ppprog"],
+ d:"La nueva ley impediría indultar a condenados por corrupción, terrorismo o delitos contra la integridad territorial.",c:"Derogación y nueva ley publicadas en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-memoria",p:"PP",tema:"Instituciones y justicia",t:"Derogar la Ley de Memoria Democrática",f:["ppprog"],d:"También figura en el programa de Vox.",c:"Derogación publicada en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-sedicion",p:"PP",tema:"Instituciones y justicia",t:"Recuperar los delitos de sedición y de convocatoria de referéndum ilegal",f:["ppprog"],d:"Vox propone también recuperar la sedición.",c:"Reforma del Código Penal en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-cgpj",p:"PP",tema:"Instituciones y justicia",t:"Cambiar el sistema de elección de los vocales del CGPJ",f:["ppprog"],d:"El resumen consultado no detalla el nuevo sistema.",c:"Reforma de la Ley Orgánica del Poder Judicial en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-rtve",p:"PP",tema:"Instituciones y justicia",t:"Reformar RTVE y la Agencia EFE en los primeros 100 días",f:["ppprog"],d:"El programa añade una auditoría del CIS desde 2018 y un mandato legal para la presidencia del INE.",c:"Proyecto de ley aprobado por el Consejo de Ministros antes del día 100.",pl:"100 días",ej:GOB}),
+P({id:"pp-prorroga",p:"PP",tema:"Instituciones y justicia",t:"Convocar elecciones si un Gobierno acumula dos prórrogas presupuestarias seguidas",f:["ppprog"],d:"Obligación legal de convocar elecciones.",c:"Norma en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-trans",p:"PP",tema:"Instituciones y justicia",t:"Revisar la Ley Trans",f:["ppprog"],d:"El resumen consultado no concreta el alcance.",c:"Reforma publicada en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-educ",p:"PP",tema:"Educación",t:"Sustituir la legislación educativa vigente",f:["ppprog"],d:"El resumen consultado no concreta el texto sustituto.",c:"Nueva ley educativa en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-presencia",p:"PP",tema:"Territorio",t:"Plan Nacional de Presencia del Estado, con foco en Cataluña, País Vasco y Navarra",f:["ppprog"],d:"Refuerzo de la presencia del Estado en esos territorios.",c:"Plan aprobado y publicado, con dotación presupuestaria.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-ministerios",p:"PP",tema:"Estado y administración",t:"Menos ministerios y altos cargos, y fecha de caducidad para cada organismo nuevo",f:["ppprog"],d:"Reducción de estructura.",c:"Decreto de estructura con menos ministerios y altos cargos que el Gobierno anterior; norma de caducidad en vigor.",pl:"Formación del Gobierno",ej:GOB}),
+P({id:"pp-3x1",p:"PP",tema:"Estado y administración",t:"Eliminar tres normas por cada disposición nueva",f:["ppprog"],d:"Regla de simplificación normativa.",c:"Regla en vigor y balance anual de normas eliminadas frente a nuevas.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-cargas",p:"PP",tema:"Estado y administración",t:"Reducir las cargas administrativas un 25 % antes de 2029 (35 % para pymes)",f:["ppprog"],d:"Meta numérica con fecha.",c:"Medición oficial de cargas que muestre la reducción antes de 2029.",pl:"Antes de 2029",ej:GOB}),
+P({id:"pp-nuclear",p:"PP",tema:"Energía",t:"Paralizar el calendario de cierre de las centrales nucleares",f:["ppprog"],d:"Entre las medidas de los primeros 100 días.",c:"Acuerdo o norma que suspende el calendario de cierre antes del día 100.",pl:"100 días",ej:GOB}),
+P({id:"pp-perm",p:"PP",tema:"Seguridad",t:"Ampliar la prisión permanente revisable a reincidentes sexuales y a quien oculte el cadáver",f:["ppprog"],d:"Ampliación de los supuestos.",c:"Reforma del Código Penal en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-vandal",p:"PP",tema:"Seguridad",t:"Multa mínima de 3.000 euros por vandalismo",f:["ppprog"],d:"Sanción mínima.",c:"Norma en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"pp-policia",p:"PP",tema:"Seguridad",t:"Reconocer a policías y guardias civiles como profesión de riesgo",f:["ppprog","comprom"],d:"Más recursos y reconocimiento para las fuerzas de seguridad.",c:"Norma en vigor que reconoce la profesión de riesgo.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"pp-infra",p:"PP",tema:"Estado y administración",t:"Revisar toda la infraestructura, sobre todo la red ferroviaria",f:["comprom"],o:["Declaraciones"],d:"Compromiso tras el accidente de Urda.",c:"Informe de revisión publicado y plan de actuación.",pl:"Sin plazo declarado",ej:GOB}),
+
+/* ---------- Vox ---------- */
+P({id:"vox-menores",p:"Vox",tema:"Inmigración",t:"Devolver a los menores extranjeros no acompañados a sus familias o a instituciones de su país",f:["voxprog"],d:"Según su interés superior.",c:"Norma en vigor y número de devoluciones ejecutadas.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"vox-noregul",p:"Vox",tema:"Inmigración",t:"Prohibir las regularizaciones masivas y suprimir el arraigo como vía de regularización",f:["voxprog"],d:"Quien entre de forma irregular no podría regularizarse después por esa vía.",c:"Prohibición y supresión del arraigo publicadas en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-ayudas",p:"Vox",tema:"Inmigración",t:"Excluir a los irregulares de ayudas sociales y de la sanidad, salvo urgencias graves, y vetarles el alquiler",f:["voxara","voxprog"],d:"Tres medidas en una. Se anotan por separado en el historial.",c:"Normas en vigor para cada una de las tres exclusiones.",pl:"Sin plazo declarado",ej:"Cortes y comunidades autónomas"}),
+P({id:"vox-aulas",p:"Vox",tema:"Inmigración",t:"Limitar por aula el número de alumnos de otras culturas o con poco castellano y crear aulas de nivelación",f:["voxara"],d:"El programa no concreta el tope.",c:"Norma educativa en vigor con ese tope.",pl:"Sin plazo declarado",ej:"Gobierno y comunidades autónomas"}),
+P({id:"vox-coop",p:"Vox",tema:"Inmigración",t:"Suspender la cooperación al desarrollo con países que no colaboren y retirar subvenciones a organizaciones que faciliten la inmigración irregular",f:["voxprog"],d:"Dos medidas relacionadas.",c:"Acuerdo del Gobierno o norma que lo ejecute.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"vox-nacion",p:"Vox",tema:"Inmigración",t:"Endurecer los requisitos de la nacionalidad española",f:["voxprog","voxara"],d:"Sin detalle de los nuevos requisitos en el resumen consultado.",c:"Reforma del Código Civil en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-remesas",p:"Vox",tema:"Impuestos y empleo",t:"Impuesto sobre las remesas enviadas al extranjero",f:["voxara"],d:"Sin tipo concreto en el resumen consultado.",c:"Impuesto creado por ley.",pl:"Sin plazo declarado",ej:COR}),
+
+P({id:"vox-iva0",p:"Vox",tema:"Vivienda",t:"IVA del 0 % en la primera vivienda nueva y bonificación total del ITP en la usada",f:["comp"],d:"El IVA cero se aplicaría a familias españolas.",c:"Tipos en vigor en la ley del IVA y en las normas del ITP.",pl:"Sin plazo declarado",ej:"Cortes y comunidades autónomas"}),
+P({id:"vox-derogviv",p:"Vox",tema:"Vivienda",t:"Derogar la Ley de Vivienda e incentivar el alquiler de larga duración",f:["comp"],d:"Incentivos fiscales al alquiler de larga duración.",c:"Derogación publicada en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-suelo",p:"Vox",tema:"Vivienda",t:"Reformar la Ley del Suelo y ampliar la vivienda protegida",f:["comp","voxrev"],o:["Programa","Entrevistas"],d:"Cesiones de suelo, subvenciones, avales y créditos blandos. El resumen consultado no recoge una cifra de viviendas.",c:"Reforma de la Ley del Suelo en vigor y viviendas protegidas iniciadas cada año frente al año anterior.",pl:"Sin plazo declarado",ej:"Gobierno y comunidades autónomas"}),
+P({id:"vox-desalojo",p:"Vox",tema:"Vivienda",t:"Desalojar las viviendas ocupadas en menos de 24 horas y castigar la «inquiocupación» como estafa",f:["comp"],d:"Con asistencia jurídica gratuita.",c:"Reformas penal y procesal en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-fondos",p:"Vox",tema:"Vivienda",t:"Gravar más a compradores no comunitarios y fondos especulativos, y regular los fondos «buitre»",f:["comp","voxfondos"],o:["Programa","Entrevistas"],d:"En La Revuelta (9 de noviembre) Abascal admitió que hay que regularlos y reconoció que definir un fondo buitre es complejo; no concretó el umbral.",c:"Norma fiscal en vigor y regulación aprobada.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-turist",p:"Vox",tema:"Vivienda",t:"Regular los pisos turísticos y reforzar su inspección",f:["comp"],d:"Medida de vivienda.",c:"Regulación en vigor.",pl:"Sin plazo declarado",ej:"Gobierno y comunidades autónomas"}),
+
+P({id:"vox-irpf",p:"Vox",tema:"Impuestos y empleo",t:"Rebajar el IRPF según el número de hijos",f:["voxecon","voxprog"],d:"El programa de 2026 no fija tipos ni tramos. En 2023 sí lo hacía.",c:"Reforma del IRPF en vigor con rebaja por hijo.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-iva",p:"Vox",tema:"Impuestos y empleo",t:"Rebajar el IVA, empezando por productos esenciales, y el Impuesto de Sociedades",f:["voxecon"],d:"Sin cifras en el programa.",c:"Rebaja en vigor para IVA y para Sociedades, evaluadas por separado.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-auton",p:"Vox",tema:"Impuestos y empleo",t:"Cuota cero para autónomos que ingresen menos que el salario mínimo",f:["voxecon"],d:"Medida económica del programa.",c:"Exención en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-3x1",p:"Vox",tema:"Estado y administración",t:"Eliminar tres normas por cada ley nueva y desregular la economía",f:["voxprog"],d:"El programa propone eliminar buena parte de la regulación económica y medioambiental, sin detalle.",c:"Regla en vigor y balance anual de normas eliminadas.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"vox-audit",p:"Vox",tema:"Estado y administración",t:"Auditoría de las administraciones y recorte del gasto",f:["voxprog"],d:"Para compensar la bajada de impuestos. El texto consultado se corta antes de concretar el recorte.",c:"Auditoría encargada y publicada.",pl:"Sin plazo declarado",ej:GOB}),
+P({id:"vox-nuclear",p:"Vox",tema:"Energía",t:"Mantener las centrales nucleares",f:["voxprog"],d:"Rechaza el calendario de cierre.",c:"Calendario de cierre suspendido o derogado.",pl:"Sin plazo declarado",ej:GOB}),
+
+P({id:"vox-sedicion",p:"Vox",tema:"Instituciones y justicia",t:"Recuperar el delito de sedición",f:["voxprog","voxara"],d:"El PP propone también recuperarlo.",c:"Reforma del Código Penal en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-ilegal",p:"Vox",tema:"Territorio",t:"Ilegalizar partidos y organizaciones que atenten contra la soberanía y la unidad de España, y endurecer las penas por ofensas a España",f:["voxara","voxprog"],d:"Dos medidas relacionadas.",c:"Reformas legales en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-sanchez",p:"Vox",tema:"Instituciones y justicia",t:"Acciones judiciales contra Sánchez y su Gobierno por traición y delitos contra la seguridad del Estado",f:["voxara"],d:"La traición lleva de 15 a 20 años de prisión en el Código Penal. Depende de la Fiscalía y de los tribunales.",c:"Querella presentada y admitida a trámite. No depende del Gobierno.",pl:"Sin plazo declarado",ej:"Poder judicial"}),
+P({id:"vox-marruecos",p:"Vox",tema:"Territorio",t:"Sanciones y suspensión de acuerdos con Marruecos hasta que respete las fronteras, y militarizar la frontera",f:["voxara"],d:"Se centra en Ceuta.",c:"Decisión del Gobierno que suspende acuerdos o impulsa sanciones.",pl:"Sin plazo declarado",ej:"Gobierno y Unión Europea"}),
+P({id:"vox-derog",p:"Vox",tema:"Instituciones y justicia",t:"Derogar la Ley de Memoria Democrática, las leyes de género y la LOMLOE",f:["voxprog","voxara"],d:"Tres bloques de derogación. Cada ley se anota por separado.",c:"Derogación de cada ley publicada en el BOE.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-perm",p:"Vox",tema:"Seguridad",t:"Ampliar la prisión permanente revisable",f:["voxprog"],d:"Sin detalle de los supuestos en el resumen consultado.",c:"Reforma del Código Penal en vigor.",pl:"Sin plazo declarado",ej:COR}),
+P({id:"vox-esp",p:"Vox",tema:"Educación",t:"Garantizar la educación en español",f:["voxara"],d:"Se ha suavizado respecto al programa de 2023.",c:"Norma en vigor que garantice la educación en castellano.",pl:"Sin plazo declarado",ej:"Cortes y comunidades autónomas"})
+];
+
+/* Referencias al programa oficial (número de medida y página según el PDF; páginas deducidas del texto extraído, conviene contrastar). */
+const REFS = {
+ "pp-millon": "Medida 144 · p. 53",
+ "pp-iva": "Medida 153 · pp. 54-55 (IVA del 10 % al 4 % para menores de 40; el ITP reducido no lleva cifra y se acordaría con las comunidades)",
+ "pp-aval": "Medida 154 · p. 55 (aval de hasta el 20 % del valor, menores de 40, con posibilidad de ampliar hasta los 50)",
+ "pp-desalojo": "Medida 157 · p. 55",
+ "pp-medicos": "Medida 220 · p. 69",
+ "pp-irpf": "Medidas 177 y 179 · p. 60",
+ "pp-autoridad": "Medidas 35 y 41 · pp. 21-22",
+ "pp-7dias": "Medida 37 · p. 21",
+ "pp-expulsion": "Medidas 44 y 45 · p. 23",
+ "pp-sedicion": "Medida 17 · p. 16",
+ "pp-cgpj": "Medida 72 · p. 32",
+ "pp-trans": "Medida 115 · p. 44",
+ "pp-nacionalidad": "Medidas 140 a 143 · pp. 49-50",
+ "vox-repatriar": "Medida 12 · p. 13",
+ "vox-remigracion": "Medida 13 · p. 13",
+ "vox-deportar": "Medida 14 · p. 13",
+ "vox-menores": "Medida 15 · pp. 13-14",
+ "vox-noregul": "Medidas 9 y 11 · p. 13",
+ "vox-prioridad": "Medidas 18 y 22 · p. 16",
+ "vox-iva0": "Medida 34 · p. 20",
+ "vox-derogviv": "Medida 30 · pp. 19-20",
+ "vox-suelo": "Medidas 28 y 29 · p. 19",
+ "vox-desalojo": "Medida 31 · p. 20 (desalojo en menos de 24 horas)",
+ "vox-fondos": "Medida 35 · p. 21",
+ "vox-irpf": "Medida 2 · p. 7",
+ "vox-iva": "Medida 2 · p. 7",
+ "vox-3x1": "Medida 40 · p. 24",
+ "vox-sedicion": "Medida 103 · pp. 48-49",
+ "vox-derog": "Medidas 47 y 69 · pp. 26 y 35",
+ "pp-auditoria": "Medida 1 · pp. 12-13",
+ "pp-noregul": "Medida 42 · pp. 22-23",
+ "pp-frontera": "Medida 36 · p. 21",
+ "pp-idioma": "Medida 43 · p. 23",
+ "pp-burka": "Medida 43 · p. 23 (por verificar: el texto leído no menciona el burka expresamente)",
+ "pp-amnistia": "Medida 60 · p. 29",
+ "pp-memoria": "Medida 129 · p. 47",
+ "pp-rtve": "Medida 76 · p. 33",
+ "pp-prorroga": "Medida 65 · p. 30",
+ "pp-presencia": "Medida 15 · p. 16",
+ "pp-ministerios": "Medida 3 · p. 13",
+ "pp-3x1": "Medida 7 · p. 14",
+ "pp-cargas": "Medida 7 · p. 14",
+ "pp-tresleyes": "Medida 157 · p. 55 (ocupación). La Ley del Suelo y la propiedad horizontal, por verificar",
+ "pp-derogvivienda": "Medida 145 · p. 53",
+ "pp-licencias": "Medida 144 · p. 53 (por verificar)",
+ "pp-ivaalim": "Medida 180 · p. 61",
+ "pp-aut": "Medida 171 · p. 59",
+ "pp-autcuota": "Medida 170 · p. 59",
+ "pp-contrata": "Medida 171 · p. 59",
+ "pp-revision": "Medida 178 · p. 60 (coincidencia aproximada, no literal)",
+ "pp-nuclear": "Medida 228 · p. 71",
+ "pp-prioridad": "No coincide literalmente. La más cercana es la medida 98 · p. 40, «el vínculo con España dará prioridad», que no puede basarse solo en la nacionalidad",
+ "pp-vicep": "Sin localizar en el texto leído del programa. Consta por declaraciones de campaña",
+ "pp-1pib": "Sin localizar en el texto leído del programa. Consta por el debate",
+ "pp-pension": "Sin localizar en el texto leído del programa",
+ "pp-perm": "Sin localizar en el texto leído del programa",
+ "pp-vandal": "Sin localizar en el texto leído del programa",
+ "pp-policia": "Sin localizar en el texto leído del programa",
+ "pp-infra": "Sin localizar en el texto leído del programa",
+ "pp-educ": "Sin localizar en el texto leído del programa",
+ "vox-ayudas": "Medidas 19 y 20 · p. 16",
+ "vox-aulas": "Medida 70 · p. 36",
+ "vox-coop": "Medida 17 · p. 14",
+ "vox-nacion": "Medidas 10 y 11 · p. 13",
+ "vox-remesas": "Medida 21 · p. 16",
+ "vox-turist": "Medida 30 · p. 20",
+ "vox-auton": "Medida 2 · p. 7",
+ "vox-audit": "Medidas 43 y 107 · pp. 25 y 50",
+ "vox-nuclear": "Medida 8 · p. 10",
+ "vox-ilegal": "Medida 103 · p. 49 (por verificar: se solapa con la medida de sedición)",
+ "vox-sanchez": "Medida 1 · p. 5",
+ "vox-marruecos": "Medida 1 · p. 5",
+ "vox-perm": "Medida 81 · p. 39",
+ "vox-esp": "Medida 66 · p. 35"
+};
+PROMESAS.forEach(p=>{p.r=REFS[p.id]||"";});
+
+/* ============================================================ */
+const ESTADOS = [
+  {k:"cumplida",l:"Cumplida",i:"✓"},{k:"parcial",l:"Cumplida en parte",i:"◐"},{k:"en_marcha",l:"En marcha",i:"→"},
+  {k:"incumplida",l:"Incumplida",i:"✕"},{k:"pendiente",l:"Pendiente",i:"○"}
+];
+const EST = Object.fromEntries(ESTADOS.map(e=>[e.k,e]));
+const MESES = []; (function(){let y=2026,m=12;for(let i=0;i<48;i++){MESES.push(y+"-"+String(m).padStart(2,"0"));m++;if(m>12){m=1;y++;}}})();
+const MN = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fmtMes = k => {const [y,m]=k.split("-");return MN[+m-1]+" "+y;};
+const fmtDia = s => {const [y,m,d]=s.split("-");return +d+" "+MN[+m-1]+" "+y;};
+const nf = new Intl.NumberFormat("es-ES");
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let mesIdx = 0, fParty = "Todos", fState = "Todos", fTheme = "Todos", fText = "";
+
+function estadoEn(p,mes){
+  let last=null;
+  Object.keys(p.h).sort().forEach(k=>{ if(k<=mes) last=[k,...p.h[k]]; });
+  return {estado:last?last[1]:"pendiente",nota:last?last[2]:"",mes:last?last[0]:null};
+}
+function valorEn(m,mes){
+  let v=null;
+  Object.keys(m.serie||{}).sort().forEach(k=>{ if(k<=mes) v=m.serie[k]; });
+  return v;
+}
+function counts(arr,mes){
+  const c={cumplida:0,parcial:0,en_marcha:0,incumplida:0,pendiente:0};
+  arr.forEach(p=>{c[estadoEn(p,mes).estado]++;});
+  return c;
+}
+
+function renderClock(){
+  const ini=new Date(META.eleccion+"T00:00:00"), fin=new Date(META.finLegislatura+"T00:00:00");
+  const now=new Date(); const hoy=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const total=Math.round((fin-ini)/864e5);
+  let dia=Math.round((hoy-ini)/864e5); dia=Math.max(0,Math.min(total,dia));
+  const pct=(dia/total*100).toFixed(1);
+  const inv = META.investidura;
+  let invHtml;
+  if(inv){
+    const d=Math.max(0,Math.round((hoy-new Date(inv+"T00:00:00"))/864e5));
+    invHtml=`<div class="k">Gobierno</div><div class="v">Día ${d} de 100</div><div class="s">Toma de posesión el ${fmtDia(inv)}</div><div class="track"><i style="width:${Math.min(100,d)}%"></i></div>`;
+  } else {
+    invHtml=`<div class="k">Gobierno</div><div class="v">Sin formar</div><div class="s">Las Cortes se constituyen el ${fmtDia(META.constitucionCortes)}. Los 100 días empiezan con la toma de posesión.</div>`;
+  }
+  $("clock").innerHTML=`
+   <div class="box"><div class="k">Legislatura</div><div class="v">Día ${nf.format(dia)} de ${nf.format(total)}</div><div class="s">Desde el 29 nov 2026. Fin natural: 29 nov 2030, salvo disolución anticipada.</div><div class="track" role="img" aria-label="${pct} % de la legislatura transcurrido"><i style="width:${pct}%"></i></div></div>
+   <div class="box">${invHtml}</div>
+   <div class="box"><div class="k">Última revisión</div><div class="v" style="font-size:22px">${fmtDia(META.ultimaActualizacion)}</div><div class="s">Próxima revisión: ${fmtDia(META.proximaActualizacion)}</div></div>`;
+}
+
+function stackHtml(c,n){
+  return `<div class="stack" role="img" aria-label="Reparto por estados">`+ESTADOS.map(e=>c[e.k]?`<i class="c-${e.k}" style="width:${c[e.k]/n*100}%"></i>`:"").join("")+`</div>`+
+   `<div class="legend">`+ESTADOS.map(e=>`<span class="c-${e.k}"><span class="dot"></span>${e.l} <b>${c[e.k]}</b></span>`).join("")+`</div>`;
+}
+function renderCounters(){
+  const mes=MESES[mesIdx];
+  const groups=[["Todas las promesas",PROMESAS],["PP · Feijóo",PROMESAS.filter(p=>p.p==="PP")],["Vox · Abascal",PROMESAS.filter(p=>p.p==="Vox")]];
+  $("counters").innerHTML=groups.map(([t,arr])=>{
+    const c=counts(arr,mes); const done=c.cumplida;
+    return `<div class="ct"><h3>${t}</h3><div class="big">${done} <small>cumplidas de ${arr.length}</small></div>${stackHtml(c,arr.length)}</div>`;
+  }).join("");
+}
+
+function metricHtml(p,mes){
+  const m=p.m; if(!m) return "";
+  const v=valorEn(m,mes);
+  let h=`<div class="metric"><div class="note">${esc(m.label)}</div>`;
+  if(m.objetivo){
+    const pct=v==null?0:Math.min(100,v/m.objetivo*100);
+    const idx=MESES.indexOf(mes)+1;
+    const esperado=Math.min(100,idx/48*100);
+    h+=`<div class="mv">${v==null?"Sin dato todavía":nf.format(v)} <span class="note">/ ${nf.format(m.objetivo)}</span></div>
+      <div class="ticks" role="img" aria-label="Progreso ${pct.toFixed(1)} % de la meta; ritmo lineal esperado ${esperado.toFixed(0)} %"><i style="width:${pct}%"></i><u style="left:${esperado}%" title="Ritmo lineal"></u></div>
+      ${m.base?`<details class="note"><summary>Referencia anterior (solo contexto)</summary>${esc(m.base)}</details>`:""}<div class="note">La marca vertical es el ritmo lineal: ${nf.format(m.anual)} al año, unas ${nf.format(Math.round(m.objetivo/48))} al mes. ${esc(m.fuente||"")}</div>`;
+  } else {
+    h+=`<div class="mv">${v==null?"Sin dato todavía":nf.format(v)}</div><div class="note">${esc(m.nota||"")}</div>${m.base?`<details class="note"><summary>Referencia anterior (solo contexto)</summary>${esc(m.base)}</details>`:""}`;
+  }
+  return h+`</div>`;
+}
+function fuentesHtml(p){
+  return `<div class="src">`+p.f.map(id=>FUENTES[id]?`<a href="${FUENTES[id].u}" target="_blank" rel="noopener">${esc(FUENTES[id].t)}</a>`:"").join("")+`</div>`;
+}
+function pillHtml(e){return `<span class="pill c-${e}">${EST[e].i} ${EST[e].l}</span>`;}
+function tagHtml(p){return `<span class="tag ${p==="Vox"?"vox":""}">${p}</span>`;}
+
+function renderStars(){
+  const mes=MESES[mesIdx];
+  const arr=PROMESAS.filter(p=>p.star).sort((a,b)=>a.star-b.star);
+  $("stars").innerHTML=arr.map(p=>{
+    const s=estadoEn(p,mes);
+    return `<article class="card c-${s.estado} ${p.star===1?"wide":""}">
+      <div class="top"><span class="rank">Nº ${p.star}</span>${tagHtml(p.p)}<span class="theme">${p.tema}</span><span style="margin-left:auto">${pillHtml(s.estado)}</span></div>
+      <div class="ringwrap">${ringHtml(p,s,mes)}<h3>${esc(p.t)}</h3></div>
+      <p class="txt">${esc(p.d)}</p>
+      ${metricHtml(p,mes)}
+      <dl class="kv"><dt>Se medirá por</dt><dd>${esc(p.c)}</dd><dt>Plazo</dt><dd>${esc(p.pl)}</dd>${p.r?`<dt>En el programa</dt><dd>${esc(p.r)}</dd>`:""}<dt>Ejecuta</dt><dd>${esc(p.ej)}</dd><dt>Dicho en</dt><dd>${esc(p.o.join(", "))}</dd></dl>
+      ${fuentesHtml(p)}
+    </article>`;
+  }).join("");
+}
+
+function histHtml(p){
+  const ks=Object.keys(p.h).sort();
+  return `<ul class="hist">`+ks.map(k=>{
+    const [e,n,fid]=p.h[k];
+    const f=fid&&FUENTES[fid]?` <a href="${FUENTES[fid].u}" target="_blank" rel="noopener">fuente</a>`:"";
+    return `<li><span class="m">${fmtMes(k)}</span><span>${pillHtml(e)} ${esc(n)}${f}</span></li>`;
+  }).join("")+`</ul>`;
+}
+function renderList(){
+  const mes=MESES[mesIdx];
+  const q=fText.trim().toLowerCase();
+  const arr=PROMESAS.filter(p=>{
+    if(fParty!=="Todos"&&p.p!==fParty) return false;
+    if(fTheme!=="Todos"&&p.tema!==fTheme) return false;
+    if(fState!=="Todos"&&estadoEn(p,mes).estado!==fState) return false;
+    if(q&&!(p.t+" "+p.d+" "+p.tema).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=>(a.star||99)-(b.star||99));
+  $("count").textContent=arr.length+" de "+PROMESAS.length+" promesas";
+  if(!arr.length){$("list").innerHTML=`<div class="empty">Ninguna promesa coincide con estos filtros.</div>`;return;}
+  $("list").innerHTML=arr.map(p=>{
+    const s=estadoEn(p,mes);
+    return `<details class="item c-${s.estado}" data-id="${p.id}">
+      <summary><span class="t">${p.star?"★ ":""}${esc(p.t)}</span>${pillHtml(s.estado)}
+        <span class="meta">${tagHtml(p.p)}<span class="theme">${p.tema}</span><span class="theme">· ${esc(p.pl)}</span></span></summary>
+      <div class="body">
+        <p>${esc(p.d)}</p>
+        ${metricHtml(p,mes)}
+        <dl class="kv"><dt>Se medirá por</dt><dd>${esc(p.c)}</dd>${p.r?`<dt>En el programa</dt><dd>${esc(p.r)}</dd>`:""}<dt>Ejecuta</dt><dd>${esc(p.ej)}</dd><dt>Dicho en</dt><dd>${esc(p.o.join(", "))}</dd></dl>
+        <div><strong>Historial</strong>${histHtml(p)}</div>
+        ${fuentesHtml(p)}
+      </div></details>`;
+  }).join("");
+}
+
+function renderResults(){
+  const tot=RESULTADOS.reduce((a,r)=>a+r.s,0);
+  $("results").innerHTML=`<div class="rbar" role="img" aria-label="Escaños: PP 134, PSOE 116, Vox 52, otros 48">`+
+    RESULTADOS.map(r=>`<i class="${r.cls}" style="width:${r.s/tot*100}%">${r.s}</i>`).join("")+`</div>
+    <div class="rleg">`+RESULTADOS.map(r=>`<b class="num">${r.n} ${r.s}</b>${r.pct?" ("+r.pct+")":""}`).join(" · ")+`</div>
+    <p>PP y Vox suman <b class="num">186</b> escaños, diez más que la mayoría absoluta (176). Falta por conocer si Vox entra en el Gobierno, apoya desde fuera o pacta medidas concretas.</p>
+    <div class="src"><a href="${FUENTES.res.u}" target="_blank" rel="noopener">${FUENTES.res.t}</a><a href="${FUENTES.res2.u}" target="_blank" rel="noopener">${FUENTES.res2.t}</a></div>`;
+}
+
+function mkChip(parent,label,val,get,set){
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;
+  b.setAttribute("aria-pressed",get()===val?"true":"false");
+  b.addEventListener("click",()=>{set(val);parent.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");renderList();});
+  parent.appendChild(b);
+}
+function initFilters(){
+  ["Todos","PP","Vox"].forEach(v=>mkChip($("fParty"),v,v,()=>fParty,x=>fParty=x));
+  mkChip($("fState"),"Todos","Todos",()=>fState,x=>fState=x);
+  ESTADOS.forEach(e=>mkChip($("fState"),e.l,e.k,()=>fState,x=>fState=x));
+  $("fTheme").innerHTML=`<option value="Todos">Todos los temas</option>`+TEMAS.map(t=>`<option>${t}</option>`).join("");
+  $("fTheme").addEventListener("change",e=>{fTheme=e.target.value;renderList();});
+  $("q").addEventListener("input",e=>{fText=e.target.value;renderList();});
+}
+function renderSources(){
+  $("sources").innerHTML=Object.values(FUENTES).map(f=>`<li><a href="${f.u}" target="_blank" rel="noopener">${esc(f.t)}</a></li>`).join("");
+  $("foot").textContent="Página de seguimiento ciudadano. Reúne promesas públicas y su verificación con fuentes enlazadas. No refleja opinión sobre ningún partido.";
+}
+
+let nowIdx = 0;
+function renderTimeline(){
+  const ini=new Date(META.eleccion+"T00:00:00"), fin=new Date(META.finLegislatura+"T00:00:00");
+  const total=(fin-ini)/864e5;
+  let bar=""; for(let i=0;i<48;i++){ bar+=`<i class="${i<nowIdx?"past":i===nowIdx?"now":""}" title="${fmtMes(MESES[i])}"></i>`; }
+  const yrs=[[1,2027],[13,2028],[25,2029],[37,2030]].map(([i,y])=>`<span style="left:${(i/48*100).toFixed(2)}%">${y}</span>`).join("");
+  let d100="", cap;
+  if(META.investidura){
+    const pos=Math.min(100,((new Date(META.investidura+"T00:00:00")-ini)/864e5+100)/total*100);
+    d100=`<u class="d100" style="left:${pos}%" title="Día 100 de Gobierno"></u>`;
+    cap="La línea discontinua marca el día 100 de Gobierno.";
+  } else cap="El día 100 de Gobierno se marcará cuando haya toma de posesión.";
+  $("tl").innerHTML=`<div class="bar" role="img" aria-label="Legislatura de 48 meses, mes actual ${nowIdx+1} de 48">${bar}${d100}</div><div class="yrs" aria-hidden="true">${yrs}</div><p class="cap">Los 48 meses de la legislatura. Mes actual: ${nowIdx+1} de 48. ${cap}</p>`;
+}
+function ringHtml(p,s,mes){
+  const e=s.estado, on={incumplida:0,en_marcha:1,parcial:2,cumplida:3}[e];
+  const L=["rojo","azul","ambar","verde"];
+  const lamps=L.map((c,k)=>`<i class="${c}${k===on?" on":""}"></i>`).join("");
+  return `<div class="sem" role="img" aria-label="Estado: ${EST[e].l}"><div class="tl3">${lamps}</div><div class="lab c-${e}">${EST[e].i} ${EST[e].l}</div></div>`;
+}
+function renderGrid(){
+  const sel=mesIdx;
+  const ms=MESES;
+  const head=`<thead><tr><th class="rl" scope="col">Promesa</th>`+ms.map((m,i)=>`<th scope="col"><button type="button" data-i="${i}" aria-label="Ver ${fmtMes(m)}">${m.slice(5)}</button></th>`).join("")+`</tr></thead>`;
+  let body="<tbody>";
+  [["PP","PP · Feijóo"],["Vox","Vox · Abascal"]].forEach(([pt,tt])=>{
+    body+=`<tr class="grp"><th colspan="49" scope="colgroup">${tt}</th></tr>`;
+    PROMESAS.filter(p=>p.p===pt).forEach(p=>{
+      body+=`<tr><th class="rl" scope="row" title="${esc(p.t)}">${p.star?"★ ":""}${esc(p.t)}</th>`;
+      ms.forEach((m,i)=>{
+        const e=estadoEn(p,m).estado;
+        body+=`<td class="c-${e}${i>nowIdx?" fut":""}${i===sel?" sel":""}" title="${esc(p.t)} · ${fmtMes(m)}: ${EST[e].l}">${e==="pendiente"?"·":EST[e].i}</td>`;
+      });
+      body+="</tr>";
+    });
+  });
+  $("hm").innerHTML=`<table class="hm">${head}${body}</tbody></table>`;
+  $("hmLeg").innerHTML=ESTADOS.map(e=>`<span class="c-${e.k}"><span class="dot"></span>${EST[e.k].i} ${e.l}</span>`).join("");
+}
+function renderSemLeg(){
+  const h=ESTADOS.slice().sort((a,b)=>["pendiente","incumplida","en_marcha","parcial","cumplida"].indexOf(a.k)-["pendiente","incumplida","en_marcha","parcial","cumplida"].indexOf(b.k)).map(e=>ringHtml(null,{estado:e.k},null)).join("");
+  ["semLeg1","semLeg2"].forEach(id=>{const el=$(id);if(el)el.innerHTML=h;});
+}
+function renderAll(){
+  $("mesOut").textContent=fmtMes(MESES[mesIdx]);
+  renderCounters();renderStars();renderList();renderGrid();
+}
+
+/* ===== Capa de app: datos remotos actualizables + compartir resumen ===== */
+const DATA_URL = "data.json";
+const CACHE_KEY = "promesometro_datos_v1";
+function aplicarDatos(d){
+  if(!d || !d.PROMESAS || !d.META || !Array.isArray(d.PROMESAS) || d.PROMESAS.length<1) return false;
+  if(d.version && META.ultimaActualizacion && String(d.version) < String(META.ultimaActualizacion)) return false;
+  Object.keys(META).forEach(k=>delete META[k]); Object.assign(META,d.META);
+  RESULTADOS.length=0; (d.RESULTADOS||[]).forEach(x=>RESULTADOS.push(x));
+  Object.keys(FUENTES).forEach(k=>delete FUENTES[k]); Object.assign(FUENTES,d.FUENTES||{});
+  PROMESAS.length=0; d.PROMESAS.forEach(x=>PROMESAS.push(x));
+  return true;
+}
+function repintar(){
+  renderClock();renderTimeline();renderResults();renderSources();renderAll();
+  const el=$("updInfo"); if(el) el.textContent="Datos al "+fmtDia(META.ultimaActualizacion)+". Próxima revisión: "+fmtDia(META.proximaActualizacion)+".";
+}
+async function cargarRemoto(){
+  try{ const c=localStorage.getItem(CACHE_KEY); if(c && aplicarDatos(JSON.parse(c))) repintar(); }catch(e){}
+  if(!DATA_URL || DATA_URL.indexOf("TU_"+"USUARIO")>=0) return;
+  try{
+    const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok) return;
+    const d=await r.json();
+    if(aplicarDatos(d)){ try{localStorage.setItem(CACHE_KEY,JSON.stringify(d));}catch(e){} repintar(); }
+  }catch(e){ /* sin conexión: se queda con los datos que hay */ }
+}
+
+function dibujarResumen(){
+  const mes=MESES[mesIdx];
+  const W=1080,H=1350; const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const x=cv.getContext("2d");
+  x.fillStyle="#f3f5f9"; x.fillRect(0,0,W,H);
+  x.fillStyle="#1d2433"; x.font="700 84px 'IBM Plex Sans Condensed',Arial,sans-serif"; x.fillText("Promesómetro",64,150);
+  x.fillStyle="#5b6477"; x.font="500 34px 'IBM Plex Sans',Arial,sans-serif";
+  x.fillText("Promesas de PP y Vox tras el 29N · "+fmtMes(mes),64,205);
+  const col={cumplida:"#2e7d4f",parcial:"#c98a10",en_marcha:"#2b5fd0",incumplida:"#c0392b",pendiente:"#9aa3b5"};
+  const grupos=[["Todas las promesas",PROMESAS],["PP · Feijóo",PROMESAS.filter(p=>p.p==="PP")],["Vox · Abascal",PROMESAS.filter(p=>p.p==="Vox")]];
+  let y=290;
+  grupos.forEach(([t,arr])=>{
+    const c=counts(arr,mes);
+    x.fillStyle="#1d2433"; x.font="600 44px 'IBM Plex Sans',Arial,sans-serif"; x.fillText(t,64,y);
+    x.font="500 36px 'IBM Plex Sans',Arial,sans-serif"; x.fillStyle="#5b6477";
+    x.fillText(c.cumplida+" cumplidas de "+arr.length,64,y+52);
+    let px=64; const bw=W-128;
+    ESTADOS.forEach(e=>{ const w=bw*(c[e.k]/arr.length); if(w>0){ x.fillStyle=col[e.k]; x.fillRect(px,y+78,w,34); px+=w; } });
+    let lx=64, ly=y+168; x.font="500 28px 'IBM Plex Sans',Arial,sans-serif";
+    ESTADOS.forEach(e=>{ const txt=e.l+" "+c[e.k]; x.fillStyle=col[e.k]; x.fillRect(lx,ly-22,22,22); x.fillStyle="#1d2433"; x.fillText(txt,lx+32,ly); lx+=x.measureText(txt).width+64; if(lx>W-300){lx=64;ly+=40;} });
+    y+=300;
+  });
+  x.fillStyle="#5b6477"; x.font="500 30px 'IBM Plex Sans',Arial,sans-serif";
+  x.fillText("Mismo criterio para todos los partidos. Fuentes oficiales.",64,H-110);
+  x.fillStyle="#1d2433"; x.font="600 34px 'IBM Plex Sans',Arial,sans-serif"; x.fillText("promesometro29n.es",64,H-60);
+  return cv;
+}
+async function compartirResumen(){
+  const cv=dibujarResumen();
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  const nombre="promesometro-"+MESES[mesIdx]+".png";
+  const cap=window.Capacitor, P=cap&&cap.Plugins;
+  try{
+    if(cap && cap.isNativePlatform && cap.isNativePlatform() && P && P.Filesystem && P.Share){
+      const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.readAsDataURL(blob);});
+      const f=await P.Filesystem.writeFile({path:nombre,data:b64,directory:"CACHE"});
+      await P.Share.share({title:"Promesómetro",text:"Seguimiento de las promesas de PP y Vox · promesometro29n.es",files:[f.uri]});
+      return;
+    }
+    const file=new File([blob],nombre,{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:"Promesómetro",text:"promesometro29n.es"}); return; }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nombre; document.body.appendChild(a); a.click(); a.remove();
+}
+
+(function init(){
+  const now=new Date(); const key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  let i=MESES.indexOf(key); if(i<0) i=key<MESES[0]?0:47;
+  mesIdx=i; nowIdx=i; $("mes").value=i;
+  $("mes").addEventListener("input",e=>{mesIdx=+e.target.value;renderAll();});
+  $("hm").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){mesIdx=+b.dataset.i;$("mes").value=mesIdx;renderAll();}});
+    try{ const h=$("how"); if(localStorage.getItem("promesometro_how_visto")){ h.open=false; } else { h.open=true; localStorage.setItem("promesometro_how_visto","1"); } }catch(e){ const h=$("how"); if(h) h.open=true; }
+  renderClock();renderTimeline();renderSemLeg();renderResults();renderSources();initFilters();renderAll();
+  const sb=$("shareBtn"); if(sb) sb.addEventListener("click",compartirResumen);
+  const ui=$("updInfo"); if(ui) ui.textContent="Datos al "+fmtDia(META.ultimaActualizacion)+". Próxima revisión: "+fmtDia(META.proximaActualizacion)+".";
+  cargarRemoto();
+})();
+</script>
+</body>
+</html>
